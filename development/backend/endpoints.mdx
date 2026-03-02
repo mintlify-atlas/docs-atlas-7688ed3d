@@ -515,6 +515,288 @@ curl -X GET "http://localhost:4000/users/me/repos?provider=github&page=1" \
   -b cookies.txt
 ```
 
+### GET /users/me/projects
+
+Get all projects owned by the current authenticated user.
+
+<ParamField query="page" type="number">
+  Page number for pagination
+</ParamField>
+
+<ParamField query="limit" type="number">
+  Number of items per page
+</ParamField>
+
+<ParamField query="published" type="boolean">
+  Filter by published status
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="array">
+  List of user's projects
+</ResponseField>
+
+<ResponseField name="pagination" type="object">
+  Pagination metadata
+</ResponseField>
+
+#### Example
+
+```typescript
+import { getMyProjects } from "@/features/dashboard/services/my-projects.service";
+
+const response = await getMyProjects({
+  page: 1,
+  limit: 20,
+  published: true
+});
+```
+
+```bash
+curl -X GET "http://localhost:4000/users/me/projects?page=1&limit=20" \
+  -b cookies.txt
+```
+
+### GET /users/me/bookmarks
+
+Get all projects bookmarked by the current authenticated user.
+
+<ParamField query="page" type="number">
+  Page number for pagination
+</ParamField>
+
+<ParamField query="limit" type="number">
+  Number of items per page
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="array">
+  List of bookmarked projects
+</ResponseField>
+
+<ResponseField name="pagination" type="object">
+  Pagination metadata
+</ResponseField>
+
+#### Example
+
+```typescript
+import { getUserBookmarks } from "@/features/profile/services/profile.service";
+
+const response = await getUserBookmarks({
+  page: 1,
+  limit: 20
+});
+```
+
+```bash
+curl -X GET "http://localhost:4000/users/me/bookmarks?page=1&limit=20" \
+  -b cookies.txt
+```
+
+### GET /users/:userId
+
+Get a public user profile by ID.
+
+<ParamField path="userId" type="string" required>
+  The ID of the user to retrieve
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  User profile object with public information
+</ResponseField>
+
+#### Example
+
+```typescript
+import { getUserById } from "@/features/profile/services/profile.service";
+
+const user = await getUserById("user-123");
+```
+
+```bash
+curl -X GET "http://localhost:4000/users/user-123"
+```
+
+### PATCH /users/:userId
+
+Update the current user's profile information.
+
+<ParamField path="userId" type="string" required>
+  The ID of the user to update (must be current user)
+</ParamField>
+
+<ParamField body="name" type="string">
+  User's display name
+</ParamField>
+
+<ParamField body="bio" type="string">
+  User biography/description
+</ParamField>
+
+<ParamField body="location" type="string">
+  User's location
+</ParamField>
+
+<ParamField body="website" type="string">
+  User's website URL
+</ParamField>
+
+<ParamField body="twitter" type="string">
+  Twitter/X handle
+</ParamField>
+
+<ParamField body="linkedin" type="string">
+  LinkedIn profile URL
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  Updated user profile object
+</ResponseField>
+
+#### Example
+
+```typescript
+import { updateProfile } from "@/features/profile/services/profile.service";
+
+const updatedUser = await updateProfile("user-123", {
+  name: "John Doe",
+  bio: "Open source enthusiast",
+  location: "San Francisco, CA",
+  website: "https://johndoe.dev"
+});
+```
+
+```bash
+curl -X PATCH "http://localhost:4000/users/user-123" \
+  -H "Content-Type: application/json" \
+  -b cookies.txt \
+  -d '{"name":"John Doe","bio":"Open source enthusiast"}'
+```
+
+### PATCH /users/:userId/logo
+
+Update the user's profile avatar/logo.
+
+<ParamField path="userId" type="string" required>
+  The ID of the user to update (must be current user)
+</ParamField>
+
+<ParamField body="file" type="file" required>
+  Image file for the user's avatar
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  Object containing the updated image URL
+  
+  <ResponseField name="image" type="string">
+    URL of the uploaded avatar
+  </ResponseField>
+</ResponseField>
+
+#### Example
+
+```typescript
+import { updateProfileLogo } from "@/features/profile/services/profile.service";
+
+const result = await updateProfileLogo("user-123", avatarFile);
+```
+
+```bash
+curl -X PATCH "http://localhost:4000/users/user-123/logo" \
+  -b cookies.txt \
+  -F "file=@avatar.png"
+```
+
+### PATCH /users/:userId/banner
+
+Update the user's profile banner image.
+
+<ParamField path="userId" type="string" required>
+  The ID of the user to update (must be current user)
+</ParamField>
+
+<ParamField body="file" type="file" required>
+  Image file for the user's banner
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  Object containing the updated banner URL
+  
+  <ResponseField name="banner" type="string">
+    URL of the uploaded banner
+  </ResponseField>
+</ResponseField>
+
+#### Example
+
+```typescript
+import { updateProfileBanner } from "@/features/profile/services/profile.service";
+
+const result = await updateProfileBanner("user-123", bannerFile);
+```
+
+```bash
+curl -X PATCH "http://localhost:4000/users/user-123/banner" \
+  -b cookies.txt \
+  -F "file=@banner.png"
+```
+
+### GET /users/:userId/projects
+
+Get all published projects for a specific user.
+
+<ParamField path="userId" type="string" required>
+  The ID of the user whose projects to retrieve
+</ParamField>
+
+<ParamField query="page" type="number">
+  Page number for pagination
+</ParamField>
+
+<ParamField query="limit" type="number">
+  Number of items per page
+</ParamField>
+
+<ParamField query="published" type="boolean">
+  Filter by published status (defaults to true for public access)
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="array">
+  List of user's projects
+</ResponseField>
+
+<ResponseField name="pagination" type="object">
+  Pagination metadata
+</ResponseField>
+
+#### Example
+
+```typescript
+import { getUserProjects } from "@/features/profile/services/profile.service";
+
+const response = await getUserProjects("user-123", {
+  page: 1,
+  limit: 20
+});
+```
+
+```bash
+curl -X GET "http://localhost:4000/users/user-123/projects?page=1&limit=20"
+```
+
 ## Categories
 
 ### GET /categories
