@@ -1,0 +1,113 @@
+{
+  "projectType": "saas",
+  "projectName": "OpenSource Together",
+  "projectDescription": "Platform that helps developers find the right open-source projects to learn, grow, and contribute",
+  "theme": "almond",
+  "primaryColor": "#7C3AED",
+  "lightColor": "#A78BFA",
+  "darkColor": "#5B21B6",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "features"
+            ]
+          },
+          {
+            "group": "User Guide",
+            "pages": [
+              "guide/discovering-projects",
+              "guide/claiming-projects",
+              "guide/using-dashboard",
+              "guide/bookmarking-projects",
+              "guide/authentication"
+            ]
+          },
+          {
+            "group": "Learning Resources",
+            "pages": [
+              "learning/overview",
+              "learning/getting-started-with-oss",
+              "learning/contributing-guide",
+              "learning/maintainer-guide"
+            ]
+          },
+          {
+            "group": "Platform Features",
+            "pages": [
+              "features/ai-recommendations",
+              "features/project-discovery",
+              "features/import-repositories",
+              "features/project-claiming"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Setup",
+            "pages": [
+              "development/installation",
+              "development/environment",
+              "development/architecture"
+            ]
+          },
+          {
+            "group": "Frontend",
+            "pages": [
+              "development/frontend/overview",
+              "development/frontend/components",
+              "development/frontend/features",
+              "development/frontend/routing"
+            ]
+          },
+          {
+            "group": "Backend API",
+            "pages": [
+              "development/backend/api-overview",
+              "development/backend/authentication",
+              "development/backend/endpoints"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "development/contributing",
+              "development/code-of-conduct"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "AI-powered project discovery and recommendations",
+    "Import repositories from GitHub or GitLab",
+    "Claim ownership of your projects",
+    "User dashboard for project management and activity tracking",
+    "Project bookmarking and filtering",
+    "Educational content with learning chapters",
+    "OAuth authentication with GitHub and GitLab",
+    "Project categorization and tech stack filtering"
+  ],
+  "publicApiSurface": [
+    "GET /projects - Fetch all projects with filters",
+    "GET /projects/:id - Get project details",
+    "POST /projects - Create a new project",
+    "PATCH /projects/:id - Update project",
+    "DELETE /projects/:id - Delete project",
+    "POST /projects/:id/claims - Claim project ownership",
+    "POST /projects/:id/bookmarks - Bookmark a project",
+    "DELETE /projects/:id/bookmarks - Remove bookmark",
+    "GET /users/me/repos - Get user repositories",
+    "POST /feature-request - Submit feature request"
+  ]
+}
