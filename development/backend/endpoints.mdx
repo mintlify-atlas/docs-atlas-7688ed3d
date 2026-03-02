@@ -1,0 +1,612 @@
+---
+title: API Endpoints
+description: Complete reference for all OpenSource Together backend API endpoints.
+---
+
+This reference documents all available API endpoints with request parameters, response formats, and code examples.
+
+## Projects
+
+### GET /projects
+
+Fetch all projects with optional filters and pagination.
+
+<ParamField query="page" type="number">
+  Page number for pagination (1-indexed)
+</ParamField>
+
+<ParamField query="limit" type="number">
+  Number of items per page
+</ParamField>
+
+<ParamField query="published" type="boolean">
+  Filter by published status
+</ParamField>
+
+<ParamField query="techStacks" type="string | string[]">
+  Filter by technology stack(s)
+</ParamField>
+
+<ParamField query="categories" type="string | string[]">
+  Filter by category/categories
+</ParamField>
+
+<ParamField query="orderBy" type="string">
+  Sort field: `"createdAt"`, `"title"`, or `"trending"`
+</ParamField>
+
+<ParamField query="orderDirection" type="string">
+  Sort direction: `"asc"` or `"desc"`
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="array">
+  List of project objects
+</ResponseField>
+
+<ResponseField name="pagination" type="object">
+  Pagination metadata (page, limit, total, totalPages)
+</ResponseField>
+
+#### Example
+
+```typescript
+import { getProjects } from "@/features/projects/services/project.service";
+
+const response = await getProjects({
+  published: true,
+  techStacks: ["react", "typescript"],
+  page: 1,
+  limit: 20,
+  orderBy: "trending",
+  orderDirection: "desc"
+});
+```
+
+```bash
+curl -X GET "http://localhost:4000/projects?published=true&techStacks=react&page=1&limit=20" \
+  --cookie-jar cookies.txt
+```
+
+### GET /projects/:projectId
+
+Fetch details for a specific project.
+
+<ParamField path="projectId" type="string" required>
+  The ID of the project to retrieve
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  Project object with all details
+</ResponseField>
+
+#### Example
+
+```typescript
+import { getProjectDetails } from "@/features/projects/services/project.service";
+
+const project = await getProjectDetails("project-123");
+```
+
+```bash
+curl -X GET "http://localhost:4000/projects/project-123" \
+  --cookie-jar cookies.txt
+```
+
+### POST /projects
+
+Create a new project.
+
+<ParamField body="title" type="string" required>
+  Project title
+</ParamField>
+
+<ParamField body="description" type="string" required>
+  Project description
+</ParamField>
+
+<ParamField body="repositoryUrl" type="string">
+  GitHub/GitLab repository URL
+</ParamField>
+
+<ParamField body="techStacks" type="string[]">
+  Array of technology stack identifiers
+</ParamField>
+
+<ParamField body="categories" type="string[]">
+  Array of category identifiers
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  The created project object
+</ResponseField>
+
+#### Example
+
+```typescript
+import { createProject } from "@/features/projects/services/project.service";
+
+const project = await createProject({
+  title: "My Awesome Project",
+  description: "A project description",
+  repositoryUrl: "https://github.com/username/repo",
+  techStacks: ["react", "typescript"],
+  categories: ["web-development"]
+});
+```
+
+```bash
+curl -X POST "http://localhost:4000/projects" \
+  -H "Content-Type: application/json" \
+  -b cookies.txt \
+  -d '{
+    "title": "My Project",
+    "description": "Project description",
+    "repositoryUrl": "https://github.com/user/repo"
+  }'
+```
+
+### PATCH /projects/:projectId
+
+Update an existing project.
+
+<ParamField path="projectId" type="string" required>
+  The ID of the project to update
+</ParamField>
+
+<ParamField body="title" type="string">
+  Updated project title
+</ParamField>
+
+<ParamField body="description" type="string">
+  Updated project description
+</ParamField>
+
+<ParamField body="repositoryUrl" type="string">
+  Updated repository URL
+</ParamField>
+
+<ParamField body="published" type="boolean">
+  Published status
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  The updated project object
+</ResponseField>
+
+#### Example
+
+```typescript
+import { updateProject } from "@/features/projects/services/project.service";
+
+const updated = await updateProject("project-123", {
+  title: "Updated Title",
+  published: true
+});
+```
+
+```bash
+curl -X PATCH "http://localhost:4000/projects/project-123" \
+  -H "Content-Type: application/json" \
+  -b cookies.txt \
+  -d '{"title": "Updated Title"}'
+```
+
+### DELETE /projects/:projectId
+
+Delete a project and its associated media.
+
+<ParamField path="projectId" type="string" required>
+  The ID of the project to delete
+</ParamField>
+
+#### Example
+
+```typescript
+import { deleteProject } from "@/features/projects/services/project.service";
+
+await deleteProject("project-123");
+```
+
+```bash
+curl -X DELETE "http://localhost:4000/projects/project-123" \
+  -H "Content-Type: application/json" \
+  -b cookies.txt
+```
+
+### PATCH /projects/:projectId/logo
+
+Update a project's logo image.
+
+<ParamField path="projectId" type="string" required>
+  The ID of the project
+</ParamField>
+
+<ParamField body="file" type="File" required>
+  Logo image file (multipart/form-data)
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  Updated project with new logo URL
+</ResponseField>
+
+#### Example
+
+```typescript
+import { updateProjectLogo } from "@/features/projects/services/project.service";
+
+const formData = new FormData();
+formData.append("file", logoFile);
+
+const updated = await updateProjectLogo("project-123", logoFile);
+```
+
+```bash
+curl -X PATCH "http://localhost:4000/projects/project-123/logo" \
+  -b cookies.txt \
+  -F "file=@/path/to/logo.png"
+```
+
+### POST /projects/:projectId/images
+
+Add a cover/screenshot image to a project.
+
+<ParamField path="projectId" type="string" required>
+  The ID of the project
+</ParamField>
+
+<ParamField body="file" type="File" required>
+  Cover image file (multipart/form-data)
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  Updated project with new image URL
+</ResponseField>
+
+#### Example
+
+```typescript
+import { updateProjectCover } from "@/features/projects/services/project.service";
+
+const updated = await updateProjectCover("project-123", coverFile);
+```
+
+```bash
+curl -X POST "http://localhost:4000/projects/project-123/images" \
+  -b cookies.txt \
+  -F "file=@/path/to/cover.png"
+```
+
+### DELETE /projects/:projectId/images
+
+Delete a specific image from a project.
+
+<ParamField path="projectId" type="string" required>
+  The ID of the project
+</ParamField>
+
+<ParamField body="url" type="string" required>
+  The public URL of the image to delete
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  Updated project without the deleted image
+</ResponseField>
+
+#### Example
+
+```typescript
+import { deleteProjectImage } from "@/features/projects/services/project.service";
+
+const updated = await deleteProjectImage(
+  "project-123",
+  "https://example.com/image.png"
+);
+```
+
+```bash
+curl -X DELETE "http://localhost:4000/projects/project-123/images" \
+  -H "Content-Type: application/json" \
+  -b cookies.txt \
+  -d '{"url": "https://example.com/image.png"}'
+```
+
+### POST /projects/:projectId/claims
+
+Claim ownership of a project.
+
+<ParamField path="projectId" type="string" required>
+  The public ID of the project to claim
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  Updated project with ownership assigned to current user
+</ResponseField>
+
+#### Example
+
+```typescript
+import { claimProject } from "@/features/projects/services/project.service";
+
+const project = await claimProject("project-123");
+```
+
+```bash
+curl -X POST "http://localhost:4000/projects/project-123/claims" \
+  -b cookies.txt
+```
+
+### POST /projects/:projectId/bookmarks
+
+Bookmark a project for the current user.
+
+<ParamField path="projectId" type="string" required>
+  The ID of the project to bookmark
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="object">
+  Updated project with bookmark added
+</ResponseField>
+
+#### Example
+
+```typescript
+import { bookmarkProject } from "@/features/projects/services/project.service";
+
+const project = await bookmarkProject("project-123");
+```
+
+```bash
+curl -X POST "http://localhost:4000/projects/project-123/bookmarks" \
+  -b cookies.txt
+```
+
+### DELETE /projects/:projectId/bookmarks
+
+Remove a bookmark from a project.
+
+<ParamField path="projectId" type="string" required>
+  The ID of the project to unbookmark
+</ParamField>
+
+#### Example
+
+```typescript
+import { removeProjectBookmark } from "@/features/projects/services/project.service";
+
+await removeProjectBookmark("project-123");
+```
+
+```bash
+curl -X DELETE "http://localhost:4000/projects/project-123/bookmarks" \
+  -b cookies.txt
+```
+
+### GET /projects/:projectId/repository-summary
+
+Get GitHub/GitLab repository statistics for a project.
+
+<ParamField path="projectId" type="string" required>
+  The ID of the project
+</ParamField>
+
+#### Response
+
+<ResponseField name="forksCount" type="number">
+  Number of repository forks
+</ResponseField>
+
+<ResponseField name="openIssuesCount" type="number">
+  Number of open issues
+</ResponseField>
+
+<ResponseField name="stars" type="number">
+  Number of stars/stargazers
+</ResponseField>
+
+<ResponseField name="languages" type="object">
+  Programming languages used (name: bytes)
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  Repository creation timestamp
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  Last update timestamp
+</ResponseField>
+
+<ResponseField name="pushed_at" type="string">
+  Last push timestamp
+</ResponseField>
+
+#### Example
+
+```typescript
+import { getProjectRepositorySummary } from "@/shared/services/git.repository-summary.service";
+
+const summary = await getProjectRepositorySummary("project-123");
+// { forksCount: 42, openIssuesCount: 5, stars: 1234, languages: {...} }
+```
+
+```bash
+curl -X GET "http://localhost:4000/projects/project-123/repository-summary" \
+  -b cookies.txt
+```
+
+## Users
+
+### GET /users/me
+
+Get the current authenticated user's profile.
+
+#### Response
+
+<ResponseField name="data" type="object">
+  User profile object
+</ResponseField>
+
+#### Example
+
+```typescript
+import { getCurrentUser } from "@/features/auth/services/auth.service";
+
+const user = await getCurrentUser();
+```
+
+```bash
+curl -X GET "http://localhost:4000/users/me" \
+  -b cookies.txt
+```
+
+### GET /users/me/repos
+
+Get the current user's GitHub/GitLab repositories.
+
+<ParamField query="provider" type="string">
+  Filter by provider: `"github"` or `"gitlab"`
+</ParamField>
+
+<ParamField query="page" type="number">
+  Page number for pagination
+</ParamField>
+
+<ParamField query="perPage" type="number">
+  Items per page
+</ParamField>
+
+#### Response
+
+<ResponseField name="data" type="array">
+  List of user's repositories
+</ResponseField>
+
+#### Example
+
+```typescript
+import { getGitUserRepositories } from "@/shared/services/git-user-repos.service";
+
+const repos = await getGitUserRepositories({
+  provider: "github",
+  page: 1,
+  perPage: 30
+});
+```
+
+```bash
+curl -X GET "http://localhost:4000/users/me/repos?provider=github&page=1" \
+  -b cookies.txt
+```
+
+## Categories
+
+### GET /categories
+
+Fetch all available project categories.
+
+#### Response
+
+<ResponseField name="data" type="array">
+  List of category objects
+</ResponseField>
+
+#### Example
+
+```typescript
+import { fetchCategories } from "@/shared/services/category.service";
+
+const categories = await fetchCategories();
+```
+
+```bash
+curl -X GET "http://localhost:4000/categories"
+```
+
+## Tech Stacks
+
+### GET /techstacks
+
+Fetch all available technology stacks.
+
+#### Response
+
+<ResponseField name="data" type="array">
+  List of tech stack objects
+</ResponseField>
+
+#### Example
+
+```typescript
+import { fetchTechStacks } from "@/shared/services/tech-stack.service";
+
+const techStacks = await fetchTechStacks();
+```
+
+```bash
+curl -X GET "http://localhost:4000/techstacks"
+```
+
+## Feature Requests
+
+### POST /api/feature-request
+
+Submit a feature request (Next.js API route, not backend API).
+
+<ParamField body="request" type="string" required>
+  The feature request text
+</ParamField>
+
+<ParamField body="userInfo" type="object">
+  Optional user information
+  
+  <ParamField body="userName" type="string">
+    User's display name
+  </ParamField>
+  
+  <ParamField body="userProfileUrl" type="string">
+    User's profile URL
+  </ParamField>
+</ParamField>
+
+#### Example
+
+```typescript
+import { sendFeatureRequest } from "@/shared/services/feature-request.service";
+
+await sendFeatureRequest({
+  request: "Add dark mode support",
+  userInfo: {
+    userName: "johndoe",
+    userProfileUrl: "https://github.com/johndoe"
+  }
+});
+```
+
+```bash
+curl -X POST "http://localhost:3000/api/feature-request" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "request": "Add dark mode",
+    "userInfo": {
+      "userName": "johndoe",
+      "userProfileUrl": "https://github.com/johndoe"
+    }
+  }'
+```

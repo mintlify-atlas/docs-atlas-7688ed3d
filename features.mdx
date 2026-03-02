@@ -1,0 +1,287 @@
+---
+title: Features
+description: Comprehensive overview of OpenSource Together's capabilities
+---
+
+## AI-powered project discovery
+
+OpenSource Together uses intelligent matching to recommend projects based on your profile and preferences.
+
+### How discovery works
+
+The platform analyzes your:
+- **Job title**: Your role and seniority level
+- **Technical skills**: Technologies and programming languages you use
+- **Project interests**: Categories you want to explore (e.g., developer tools, education, AI/ML)
+
+Projects are then ranked using multiple factors:
+- **Trending activity**: Recent stars, forks, and contributor growth
+- **Tech stack match**: Alignment with your selected technologies
+- **Category relevance**: Match with your stated interests
+- **Project health**: Active maintenance, open issues, and pull request velocity
+
+### Filtering and sorting
+
+You can refine project discovery using the search bar on the homepage:
+
+```tsx
+// Available filter options
+interface ProjectFilters {
+  techStacks: string[];        // Filter by technologies
+  categories: string[];        // Filter by project categories
+  orderBy: 'trending' | 'createdAt' | 'title';
+  orderDirection: 'asc' | 'desc';
+}
+```
+
+<Info>
+Filters persist in the URL, so you can bookmark or share specific searches with your team.
+</Info>
+
+## GitHub and GitLab OAuth
+
+Authentication is handled through OAuth 2.0 integration with GitHub and GitLab, powered by Better Auth.
+
+### Sign-in flow
+
+1. Click "Continue with GitHub" or "Continue with GitLab" on the login page
+2. Authorize OpenSource Together to access your basic profile
+3. Complete onboarding with your job title, skills, and interests
+4. Start discovering projects immediately
+
+### What we access
+
+OpenSource Together requests minimal permissions:
+- **Profile information**: Name, email, and avatar
+- **Public repositories**: To import and display your projects
+- **Repository metadata**: Stars, forks, issues, and pull requests for imported projects
+
+We never access private repositories or make changes on your behalf without explicit action.
+
+## Project importing
+
+Import your open-source projects from GitHub or GitLab to showcase them on OpenSource Together.
+
+### Import process
+
+<Steps>
+  <Step title="Choose import method">
+    From the project creation page (`/projects/create`), select either GitHub or GitLab as your provider.
+  </Step>
+  
+  <Step title="Select repository">
+    Choose which repository you want to import. The platform fetches:
+    - Repository name and description
+    - Stars, forks, and watchers
+    - Primary language and tech stack
+    - Open issues and pull requests
+    - Contributors and recent commits
+    - README content
+    - CONTRIBUTING.md and CODE_OF_CONDUCT.md files
+  </Step>
+  
+  <Step title="Confirm details">
+    Review the imported information and confirm the project creation.
+  </Step>
+  
+  <Step title="Add project details">
+    Enhance your project with:
+    - Custom description
+    - Project logo and cover images
+    - Social media links (Discord, Twitter, LinkedIn)
+    - Website URL
+    - Tech stack categories
+  </Step>
+</Steps>
+
+### Supported data
+
+Imported projects include rich repository details:
+
+```typescript
+interface RepositoryWithDetails {
+  name: string;
+  description: string | null;
+  html_url: string;
+  stars: number;
+  forksCount: number;
+  openIssuesCount: number;
+  pullRequestsCount: number;
+  license: string | null;
+  languages: { [language: string]: number };
+  contributors: Contributor[];
+  issues: Issue[];
+  pullRequests: PullRequest[];
+  readme: string;
+  contributionFile: string | undefined;
+  cocFile: string | undefined;
+}
+```
+
+All repository data is synced and displayed on your project detail page.
+
+## Project claiming
+
+If your open-source project is already listed on OpenSource Together, you can claim ownership to manage it.
+
+### How to claim a project
+
+1. Find your project on the platform
+2. Click the **Claim Project** button on the project detail page
+3. Verify ownership through your connected GitHub/GitLab account
+4. Once approved, you can edit project details and publish/unpublish it
+
+### Ownership benefits
+
+Project owners can:
+- Edit project description and metadata
+- Upload custom logos and cover images
+- Add social media and community links
+- Toggle project visibility (published/unpublished)
+- Delete the project from the platform
+
+```typescript
+// Example: Claiming a project
+export const claimProject = async (projectId: string): Promise<Project> => {
+  const response = await fetch(
+    `${API_BASE_URL}/projects/${projectId}/claims`,
+    {
+      method: "POST",
+      credentials: "include",
+    }
+  );
+  return response.json();
+};
+```
+
+## Bookmarking
+
+Save interesting projects to your bookmarks for easy access later.
+
+### Managing bookmarks
+
+- **Add bookmark**: Click the bookmark icon on any project card or detail page
+- **Remove bookmark**: Click the bookmark icon again to remove
+- **View bookmarks**: Access all bookmarked projects from your dashboard
+
+<Tip>
+Bookmarks are synced to your account, so you can access them from any device after signing in.
+</Tip>
+
+### Bookmark implementation
+
+The bookmark feature uses optimistic updates for instant UI feedback:
+
+```typescript
+// Add bookmark
+export const bookmarkProject = async (projectId: string): Promise<Project> => {
+  const response = await fetch(
+    `${API_BASE_URL}/projects/${projectId}/bookmarks`,
+    {
+      method: "POST",
+      credentials: "include",
+    }
+  );
+  return response.json();
+};
+
+// Remove bookmark
+export const removeProjectBookmark = async (projectId: string): Promise<void> => {
+  await fetch(
+    `${API_BASE_URL}/projects/${projectId}/bookmarks`,
+    {
+      method: "DELETE",
+      credentials: "include",
+    }
+  );
+};
+```
+
+## Educational content
+
+Access curated learning resources at `/learn` to understand open-source fundamentals and get hands-on experience.
+
+### Learning tracks
+
+Two complementary tracks help you grow:
+
+1. **Learn About Open Source**
+   - Understand open-source fundamentals
+   - Learn best practices and contribution workflows
+   - Explore licensing and community guidelines
+
+2. **Get Hands-On Experience**
+   - Work on real open-source projects
+   - Build your contribution portfolio
+   - Practice code reviews and collaboration
+
+### Chapter progress
+
+The platform tracks your progress through learning chapters, allowing you to:
+- Resume where you left off
+- See completion status for each chapter
+- Navigate between related topics
+
+<Note>
+Educational content is available to all users, whether authenticated or not.
+</Note>
+
+## Dashboard management
+
+Your personalized dashboard at `/dashboard` provides a centralized view of your projects and activity.
+
+### Dashboard sections
+
+**My Projects** (`/dashboard/my-projects`)
+- View all projects you own or have imported
+- Quick edit and publish/unpublish controls
+- Project analytics and engagement metrics
+
+**Settings** (`/dashboard/settings`)
+- Update your profile information
+- Manage connected accounts
+- Configure notification preferences
+
+### Project management
+
+From your dashboard, you can:
+- **Edit projects**: Update descriptions, logos, and metadata
+- **Toggle visibility**: Publish or unpublish projects
+- **Upload media**: Add project logos and cover images
+- **Delete projects**: Remove projects from the platform
+
+## Infinite scroll and pagination
+
+The homepage uses infinite scroll for seamless project browsing.
+
+### Implementation details
+
+```typescript
+// Infinite scroll with TanStack Query
+const {
+  data,
+  fetchNextPage,
+  hasNextPage,
+  isFetchingNextPage,
+  isLoading,
+} = useInfiniteProjects(
+  { published: true, ...filters },
+  { maxTotalItems: isAuthenticated ? undefined : 60 }
+);
+
+// Load more when scrolling to bottom
+useEffect(() => {
+  if (inView && hasNextPage && !isFetchingNextPage) {
+    fetchNextPage();
+  }
+}, [inView, hasNextPage, isFetchingNextPage]);
+```
+
+### Free tier limits
+
+- **Unauthenticated users**: Can browse up to 60 projects before seeing a sign-in prompt
+- **Authenticated users**: Unlimited project browsing and discovery
+
+<Info>
+When you reach the free tier limit, you'll see a blurred overlay with a call-to-action to sign in.
+</Info>

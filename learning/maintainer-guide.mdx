@@ -1,0 +1,517 @@
+---
+title: Maintaining Open Source Projects
+description: A comprehensive guide to maintaining open source projects sustainably, building healthy communities, and managing long-term ownership
+---
+
+Maintaining an open source project is less about writing code and more about managing responsibility, expectations, and sustainability.
+
+This guide synthesizes key concepts from the Learn and Hands-On tracks to help you maintain projects in a healthy and realistic way.
+
+## What Maintenance Really Means
+
+Once a project is public, maintenance begins. Maintenance often outlasts initial development and includes:
+
+- Reviewing issues and pull requests
+- Updating dependencies
+- Fixing bugs
+- Managing releases
+- Communicating changes
+- Protecting community health
+- Handling security responsibly
+
+<Warning>
+Maintenance often takes more time than initial development. Approaching open source with realistic expectations leads to healthier projects and communities.
+</Warning>
+
+---
+
+## Preparing Your Project for Open Source
+
+Before making a project public, ensure it's ready for collaboration.
+
+### Essential Project Files
+
+<CardGroup cols={2}>
+  <Card title="README.md" icon="book-open">
+    Explain what the project does, why it exists, how to use it, and how to contribute
+  </Card>
+  <Card title="LICENSE" icon="file-certificate">
+    Choose an appropriate open source license to protect your work and contributors
+  </Card>
+  <Card title="CONTRIBUTING.md" icon="git-pull-request">
+    Document how to propose changes, coding standards, and review processes
+  </Card>
+  <Card title="CODE_OF_CONDUCT.md" icon="shield">
+    Set behavioral expectations and provide enforcement mechanisms
+  </Card>
+  <Card title="SECURITY.md" icon="lock">
+    Provide a way to report security issues privately with clear disclosure expectations
+  </Card>
+</CardGroup>
+
+### Repository Structure
+
+Design repository structure that invites collaboration:
+
+- Clear folder organization (src/, docs/, tests/)
+- Consistent naming conventions
+- Well-organized documentation
+- Example code and usage guides
+- Configuration templates
+
+<Tip>
+Structure reflects priorities. Many config files indicate complex setup. Many tests indicate quality emphasis. Many examples indicate user-focused design.
+</Tip>
+
+---
+
+## Designing a Contributor Experience
+
+Contributor experience determines whether people feel confident engaging with your project. It's shaped by structure, communication, expectations, and empathy.
+
+### Lowering the Barrier to Entry
+
+The first contribution is the hardest. Lower the barrier by providing:
+
+- Clear documentation
+- Obvious entry points (`good first issue` labels)
+- Predictable workflows
+- Minimal setup friction
+
+Small improvements here have a large impact.
+
+### Issues as Invitations
+
+Issues are not just tasks—they are invitations to collaborate.
+
+Well-designed issues:
+- Explain context clearly
+- Define scope boundaries
+- Describe expected outcomes
+- Indicate difficulty or impact
+
+Ambiguous issues discourage participation.
+
+### Using Labels Effectively
+
+Consistent labeling improves discoverability:
+
+<Tabs>
+  <Tab title="Priority">
+    - `good first issue` - Great for newcomers
+    - `help wanted` - Maintainers welcome contributions
+    - `priority: high` - Urgent issues
+  </Tab>
+  <Tab title="Type">
+    - `bug` - Something broken
+    - `enhancement` - New feature or improvement
+    - `documentation` - Docs need work
+    - `discussion` - Design or direction conversations
+  </Tab>
+  <Tab title="Status">
+    - `in progress` - Someone is working on it
+    - `blocked` - Waiting on external factors
+    - `wontfix` - Not aligned with project direction
+  </Tab>
+</Tabs>
+
+### Pull Requests as Learning Spaces
+
+Pull requests are where most learning happens. Influence contributor experience by:
+
+- Explaining feedback clearly
+- Suggesting improvements constructively
+- Acknowledging effort
+- Being patient with iteration
+
+Supportive review builds long-term contributors.
+
+<Note>
+Feedback tone matters deeply. Effective feedback is specific, respectful, focused on the work, and free of assumptions. Harsh feedback drives contributors away quietly.
+</Note>
+
+---
+
+## Managing Issues and Pull Requests
+
+### Issue Management Best Practices
+
+<Steps>
+  <Step title="Label Consistently">
+    Apply labels quickly to help contributors find relevant issues
+  </Step>
+  <Step title="Close Duplicates">
+    Link to existing issues and close duplicates to reduce noise
+  </Step>
+  <Step title="Ask for Information">
+    Request missing details politely rather than closing immediately
+  </Step>
+  <Step title="Redirect Off-Scope">
+    Politely redirect issues that don't align with project goals
+  </Step>
+</Steps>
+
+Issue hygiene keeps the project usable and welcoming.
+
+### Reviewing Pull Requests Sustainably
+
+Reviewing is cognitively expensive. Make it sustainable by:
+
+- Prioritizing clarity over speed
+- Asking focused questions
+- Avoiding over-reviewing (don't nitpick)
+- Saying no when necessary
+
+<Warning>
+Not all pull requests need to be merged. Clear, respectful "no" decisions protect project direction and prevent scope creep.
+</Warning>
+
+### Saying No Respectfully
+
+Saying no is part of maintenance. Effective refusals:
+
+1. Explain reasoning clearly
+2. Reference project goals
+3. Remain respectful
+4. Avoid defensiveness
+5. Suggest alternatives when possible
+
+Clear boundaries prevent resentment and protect project focus.
+
+---
+
+## Building Community and Governance
+
+Healthy projects are sustained by trust, clear governance, and respectful community norms.
+
+### Trust as Foundation
+
+Trust allows people to:
+- Contribute without fear
+- Share ideas openly
+- Accept feedback
+- Invest time and effort
+
+Trust is built through consistency, transparency, and fairness.
+
+### Why Governance Matters
+
+Governance defines:
+- Who makes decisions
+- How decisions are made
+- How disagreements are resolved
+- How leadership evolves
+
+Without explicit governance, power becomes implicit and unpredictable.
+
+### Common Governance Models
+
+<CardGroup cols={2}>
+  <Card title="Single Maintainer" icon="user">
+    One person makes all decisions. Simple but creates single point of failure.
+  </Card>
+  <Card title="Core Team" icon="users">
+    Small group makes decisions together. Balances perspectives and workload.
+  </Card>
+  <Card title="Merit-Based" icon="star">
+    Contributors earn maintainer status through sustained contributions.
+  </Card>
+  <Card title="Foundation-Led" icon="building">
+    Larger projects governed by formal foundation structures.
+  </Card>
+</CardGroup>
+
+No model is universally best—choose what fits your project's scale and values.
+
+### Codes of Conduct
+
+Codes of conduct define acceptable behavior and:
+- Protect community members
+- Set behavioral expectations
+- Provide enforcement mechanisms
+
+A code of conduct signals that safety matters.
+
+<Tip>
+Rules without enforcement erode trust. Effective enforcement requires clear reporting paths, consistent responses, confidentiality, and fairness.
+</Tip>
+
+---
+
+## Security and Long-Term Ownership
+
+Public code creates responsibility toward users, contributors, and organizations that integrate your project.
+
+### Security Best Practices
+
+<AccordionGroup>
+  <Accordion title="Prevent Accidental Leaks">
+    Never include secrets, credentials, private tokens, or internal identifiers in:
+    - Code files
+    - Configuration files
+    - Examples
+    - Documentation
+    - Commit history
+    
+    Once exposed, secrets must be rotated immediately.
+  </Accordion>
+  
+  <Accordion title="Vulnerability Disclosure">
+    Provide a way to report security issues privately:
+    - Create a `SECURITY.md` file
+    - Provide a private contact method
+    - Set clear disclosure expectations
+    
+    Public issues are not appropriate for vulnerabilities.
+  </Accordion>
+  
+  <Accordion title="Security Response">
+    When vulnerabilities are reported:
+    - Acknowledge reports promptly
+    - Avoid public disclosure until resolved
+    - Communicate impact clearly
+    - Release fixes responsibly
+    
+    Clear expectations reduce panic and confusion.
+  </Accordion>
+  
+  <Accordion title="Dependency Management">
+    Most projects rely on dependencies. Good practices:
+    - Monitor for vulnerabilities
+    - Update dependencies regularly
+    - Avoid unnecessary dependencies
+    - Document version constraints
+    
+    Dependencies expand your attack surface.
+  </Accordion>
+</AccordionGroup>
+
+### Communicating Maintenance Status
+
+Be explicit about your project's status:
+
+- **Actively maintained** - Regular updates and responses
+- **Feature complete** - Stable, minimal changes
+- **Maintenance mode** - Bug fixes only
+- **Experimental** - Unstable, breaking changes expected
+- **Deprecated** - No longer supported
+
+Clear status prevents misunderstandings.
+
+---
+
+## Sustainable Maintenance Practices
+
+### Preventing Burnout
+
+Maintainer burnout is a common failure mode. Protect yourself by:
+
+<CardGroup cols={2}>
+  <Card title="Set Boundaries" icon="hand">
+    Define response time expectations and stick to them
+  </Card>
+  <Card title="Limit Scope" icon="target">
+    Resist feature creep and stay focused on core goals
+  </Card>
+  <Card title="Automate" icon="robot">
+    Use templates, CI/CD, and bots to reduce manual work
+  </Card>
+  <Card title="Take Breaks" icon="coffee">
+    Step away when needed and communicate clearly
+  </Card>
+</CardGroup>
+
+Sustainable projects require sustainable maintainers.
+
+### Sharing Ownership
+
+Single-maintainer projects are fragile. Sharing ownership:
+- Reduces single points of failure
+- Distributes cognitive load
+- Brings diverse perspectives
+- Increases project resilience
+
+Consider:
+- Inviting trusted contributors as co-maintainers
+- Delegating ownership of specific areas
+- Documenting processes so others can help
+- Sharing decision-making authority
+
+### Managing Releases
+
+Releases communicate stability and progress.
+
+Good release practices:
+- Use clear, predictable versioning (semantic versioning)
+- Write concise release notes
+- Document breaking changes clearly
+- Provide migration paths when needed
+
+<Tip>
+Releases are part of user communication. Predictability builds confidence in your project.
+</Tip>
+
+---
+
+## Writing Documentation That Scales
+
+Documentation is the interface between your project and the outside world.
+
+### Essential Documentation Types
+
+<Tabs>
+  <Tab title="Getting Started">
+    - Installation instructions
+    - Quick start guide
+    - Basic usage examples
+    - Common use cases
+  </Tab>
+  <Tab title="Contributing">
+    - How to set up development environment
+    - Coding standards and conventions
+    - Testing requirements
+    - Pull request process
+  </Tab>
+  <Tab title="Reference">
+    - API documentation
+    - Configuration options
+    - Command-line interfaces
+    - Architecture decisions
+  </Tab>
+  <Tab title="Community">
+    - Code of conduct
+    - Governance model
+    - Decision-making process
+    - Communication channels
+  </Tab>
+</Tabs>
+
+### Documentation Principles
+
+- Write for multiple audiences (users, contributors, maintainers)
+- Keep documentation close to code
+- Update documentation with code changes
+- Use examples liberally
+- Test documentation regularly
+
+<Note>
+A project without documentation is effectively closed source, no matter how open the code is.
+</Note>
+
+---
+
+## Launching and Growing Your Project
+
+### Strategic Launch
+
+When launching:
+- Have clear documentation ready
+- Set realistic expectations
+- Prepare for feedback
+- Communicate project status honestly
+- Don't over-promise
+
+Growth is often slow at first. Contributors don't appear automatically.
+
+### Growing Community
+
+Healthy growth requires:
+- Consistent maintenance
+- Welcoming atmosphere
+- Clear contribution paths
+- Recognition of contributors
+- Transparent decision-making
+
+### Managing Expectations
+
+Be explicit about:
+- Response time expectations
+- Review timelines
+- Maintenance capacity
+- Project priorities
+- What's in and out of scope
+
+Clear expectations protect both contributors and maintainers.
+
+---
+
+## Deprecation and Sunsetting
+
+Not all projects live forever. Responsible deprecation includes:
+
+1. **Early communication** - Give users notice
+2. **Clear timelines** - Be specific about sunset dates
+3. **Migration guidance** - Help users transition
+4. **Archival** - Mark repository as archived when appropriate
+
+Ending a project gracefully is part of ownership.
+
+<Tip>
+Knowing when to let go is a valuable skill. Archiving is better than abandoning. Deprecating is better than silently stopping maintenance.
+</Tip>
+
+---
+
+## Key Principles for Maintainers
+
+<AccordionGroup>
+  <Accordion title="Define Your Role Clearly">
+    Be clear about what you are responsible for, what you are not responsible for, and how much time you can realistically invest. Clarity protects both you and contributors.
+  </Accordion>
+  
+  <Accordion title="Design for Asynchronous Collaboration">
+    Open source is primarily asynchronous. Design for delayed responses, written communication, global time zones, and incomplete context.
+  </Accordion>
+  
+  <Accordion title="Prevent Scope Creep">
+    Document what is out of scope, resist "just one more thing," and align changes with core goals. A focused project is easier to maintain.
+  </Accordion>
+  
+  <Accordion title="Transparency Builds Trust">
+    Share priorities, explain decisions, acknowledge limitations, and be honest about challenges. Silence often creates more harm than imperfect communication.
+  </Accordion>
+  
+  <Accordion title="Protect Your Energy">
+    Set limits, use templates and automation, take breaks, and step back when needed. Burnout harms both you and the project.
+  </Accordion>
+  
+  <Accordion title="Recognition Reinforces Participation">
+    Thank contributors in reviews, acknowledge contributions in releases, and highlight contributors publicly. Appreciation doesn't require rewards to be meaningful.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Reflection Questions
+
+Before launching or while maintaining a project, consider:
+
+- What level of responsibility am I comfortable with?
+- What boundaries do I need to protect my time and energy?
+- What would make this project sustainable long-term?
+- How can I make contributing feel welcoming and manageable?
+- What governance model fits my project's scale and values?
+- How will I handle security issues and maintenance?
+
+Honest answers lead to healthier projects.
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Understand Contributors" icon="users" href="/learning/contributing-guide">
+    Learn what contributors experience to better support them
+  </Card>
+  <Card title="Study Foundations" icon="book" href="/learning/getting-started-with-oss">
+    Review open source concepts and ecosystem understanding
+  </Card>
+  <Card title="Explore All Chapters" icon="compass" href="/learning/overview">
+    Dive deeper into specific topics like security, governance, and documentation
+  </Card>
+  <Card title="Start Your Project" icon="rocket">
+    Apply these principles to launch and maintain your project sustainably
+  </Card>
+</CardGroup>
+
+Remember: maintaining an open source project is stewardship, not support work. Approach it with realistic expectations, clear boundaries, and respect for your own capacity.

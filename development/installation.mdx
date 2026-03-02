@@ -1,0 +1,132 @@
+---
+title: Installation
+description: Set up OpenSource Together on your local development environment
+---
+
+This guide walks you through installing OpenSource Together and getting it running on your local machine.
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** version 20.0.0 or higher
+- **pnpm** (recommended package manager)
+- **Git** for cloning the repository
+
+## Installation Steps
+
+<Steps>
+  <Step title="Clone the repository">
+    Clone the OpenSource Together repository from GitHub:
+
+    ```bash
+    git clone https://github.com/opensource-together/opensource-together.git
+    ```
+  </Step>
+
+  <Step title="Navigate to the project directory">
+    Change into the project directory:
+
+    ```bash
+    cd opensource-together
+    ```
+  </Step>
+
+  <Step title="Install pnpm (if needed)">
+    If you don't have pnpm installed, install it globally:
+
+    <CodeGroup>
+    ```bash npm
+    npm install -g pnpm
+    ```
+
+    ```bash yarn
+    yarn global add pnpm
+    ```
+
+    ```bash pnpm
+    # Already installed
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Set up environment variables">
+    Copy the example environment file to create your local configuration:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    You'll need to configure the environment variables in the `.env` file. See the [Environment Variables](/development/environment) page for details.
+  </Step>
+
+  <Step title="Install dependencies">
+    Install all project dependencies using pnpm:
+
+    <CodeGroup>
+    ```bash pnpm
+    pnpm install
+    ```
+
+    ```bash npm
+    npm install
+    ```
+
+    ```bash yarn
+    yarn install
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Start the development server">
+    Launch the development server with Turbopack:
+
+    <CodeGroup>
+    ```bash pnpm
+    pnpm dev
+    ```
+
+    ```bash npm
+    npm run dev
+    ```
+
+    ```bash yarn
+    yarn dev
+    ```
+    </CodeGroup>
+
+    The application will be available at `http://localhost:3000`.
+  </Step>
+</Steps>
+
+## Verify Installation
+
+Once the development server is running, open your browser and navigate to `http://localhost:3000`. You should see the OpenSource Together homepage.
+
+## Next Steps
+
+Now that you have OpenSource Together running locally:
+
+- Configure your [environment variables](/development/environment) for full functionality
+- Learn about the [project architecture](/development/architecture)
+- Explore the codebase and start contributing
+
+## Troubleshooting
+
+### Port Already in Use
+
+If port 3000 is already in use, you can specify a different port:
+
+```bash
+pnpm dev -- -p 3001
+```
+
+### Node Version Issues
+
+Ensure you're using Node.js version 20 or higher. Check your version with:
+
+```bash
+node --version
+```
+
+Consider using a version manager like [nvm](https://github.com/nvm-sh/nvm) to manage Node.js versions.

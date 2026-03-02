@@ -1,0 +1,141 @@
+---
+title: Claiming Projects
+description: Learn how to claim ownership of your open-source projects on OpenSource Together and verify your repository access.
+---
+
+## What is Project Claiming?
+
+Project claiming allows you to take ownership of repositories that exist on OpenSource Together. Once you claim a project, you can:
+
+- Edit project details and descriptions
+- Manage project visibility (publish/unpublish)
+- Update project images and branding
+- Control project metadata
+- Access the project dashboard
+
+<Info>
+  Only unclaimed projects display the "Claim Project" button. Projects that already have owners cannot be claimed by other users.
+</Info>
+
+## Who Can Claim a Project?
+
+You can claim a project if you meet one of these requirements:
+
+- You're the **owner** of the repository (for personal repositories)
+- You're an **organization owner** (for organization repositories)
+
+<Warning>
+  Repository collaborators or contributors without owner/admin access cannot claim projects.
+</Warning>
+
+## How to Claim a Project
+
+<Steps>
+  <Step title="Find Your Project">
+    Navigate to the project page of the repository you want to claim. You'll see a "Claim Project" button if the project is unclaimed.
+  </Step>
+  
+  <Step title="Click Claim Project">
+    Click the "Claim Project" button to open the ownership dialog.
+  </Step>
+  
+  <Step title="Review Requirements">
+    The dialog displays:
+    - The source repository path (e.g., `username/repository`)
+    - Repository provider (GitHub or GitLab)
+    - Ownership requirements and verification details
+  </Step>
+  
+  <Step title="Verify and Claim">
+    Click the "Verify & Claim" button. The platform will:
+    - Check your authentication status
+    - Verify your access to the repository
+    - Confirm you have owner/admin permissions
+  </Step>
+  
+  <Step title="Access Your Dashboard">
+    Once verified, the project is claimed and you can access it from your dashboard at `/dashboard/my-projects`.
+  </Step>
+</Steps>
+
+## Verification Process
+
+When you click "Verify & Claim", OpenSource Together:
+
+1. Checks if you're signed in with GitHub or GitLab
+2. Verifies your account has access to the repository
+3. Confirms you have owner or admin permissions
+4. Associates the project with your account
+
+<Note>
+  The verification happens automatically using your connected OAuth account. No manual steps are required.
+</Note>
+
+## Understanding the Claim Dialog
+
+The claim dialog shows:
+
+### Source Repository Section
+Displays the repository path and provider icon (GitHub/GitLab), helping you confirm you're claiming the correct project.
+
+### What You Need to Know Section
+Explains the requirements:
+- Owner status for personal repositories
+- Organization owner status for org repositories
+
+## What Happens After Claiming?
+
+Once you successfully claim a project:
+
+<CardGroup cols={2}>
+  <Card title="Dashboard Access" icon="gauge">
+    The project appears in your dashboard under "My Projects"
+  </Card>
+  
+  <Card title="Edit Capabilities" icon="pencil">
+    You can edit project details, description, and images
+  </Card>
+  
+  <Card title="Visibility Control" icon="eye">
+    Publish or unpublish the project from the public catalog
+  </Card>
+  
+  <Card title="Ownership Badge" icon="shield-check">
+    Your profile is linked to the project as the owner
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+### "Claim Project" Button Not Visible
+
+The button won't appear if:
+- The project is already claimed by another user
+- You're viewing your own claimed project
+
+### Claim Failed
+
+If claiming fails, ensure:
+1. You're signed in with the correct GitHub/GitLab account
+2. Your account has owner/admin access to the repository
+3. The repository URL matches the one connected to your account
+
+<Tip>
+  If you need to link a different GitHub or GitLab account, go to your dashboard settings and connect additional accounts.
+</Tip>
+
+## Authentication Required
+
+If you're not signed in, clicking "Claim Project" will redirect you to the login page. After authenticating, you'll need to navigate back to the project and restart the claim process.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Using Dashboard" icon="gauge" href="/guide/using-dashboard">
+    Manage your claimed projects
+  </Card>
+  
+  <Card title="Authentication" icon="lock" href="/guide/authentication">
+    Learn about GitHub and GitLab OAuth
+  </Card>
+</CardGroup>

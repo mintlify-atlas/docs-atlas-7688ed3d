@@ -1,0 +1,518 @@
+---
+title: Component Architecture
+description: Component organization, structure, and patterns used in OpenSource Together
+---
+
+## Component Organization
+
+Components are organized into three main categories:
+
+1. **Feature Components** - Domain-specific components within feature modules
+2. **Shared Components** - Reusable components used across features
+3. **UI Primitives** - Low-level UI components built on Radix UI
+
+## Feature Components
+
+Each feature module contains its own components organized by purpose:
+
+```
+src/features/[feature]/
+├── components/          # Feature-specific components
+│   ├── [feature]-*.component.tsx
+│   ├── skeletons/      # Loading states
+│   └── [subdomain]/    # Sub-feature components
+├── views/              # Page-level view components
+├── forms/              # Form components
+└── hooks/              # Feature-specific hooks
+```
+
+### Example: Auth Feature
+
+```tsx title="src/features/auth/components/login-form.component.tsx"
+import GitHubButton from "./github-button.component";
+import GitlabButton from "./gitlab-button.component";
+
+export default function LoginForm() {
+  return (
+    <div className="flex items-center justify-center">
+      <div className="w-full max-w-md">
+        <div className="mb-7 text-center">
+          <h1 className="mb-2 text-xl sm:text-2xl">
+            Welcome to OpenSource Together
+          </h1>
+          <p className="text-muted-foreground text-sm">
+            New here or coming back? Choose how you want to continue
+          </p>
+        </div>
+        <div className="flex flex-col items-center gap-3 sm:gap-4">
+          <GitHubButton />
+          <GitlabButton />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Example: Projects Feature
+
+The projects feature has a complex component structure:
+
+```
+src/features/projects/components/
+├── project-hero.component.tsx
+├── project-side-bar.component.tsx
+├── project-readme.component.tsx
+├── contributing.component.tsx
+├── contributors-list.component.tsx
+├── issues/
+│   ├── open-issues-list.tsx
+│   └── recent-opent-issues.tsx
+├── stepper/
+│   ├── project-stepper.component.tsx
+│   └── stepper-navigation.component.tsx
+└── skeletons/
+    └── skeleton-project-detail.component.tsx
+```
+
+## Shared Components
+
+Shared components live in `src/shared/components/` and are organized by category:
+
+### Layout Components
+
+```
+src/shared/components/layout/
+├── header.tsx                    # Main navigation header
+├── footer.tsx                    # Site footer
+├── mobile-header.component.tsx   # Mobile navigation
+├── header-breadcrumb.component.tsx
+└── two-column-layout.component.tsx
+```
+
+#### Header Component
+
+```tsx title="src/shared/components/layout/header.tsx" {18-20,43-63}
+import useAuth from "@/features/auth/hooks/use-auth.hook";
+import SearchCommand from "@/features/projects/components/search-command.component";
+
+export default function Header() {
+  const pathname = usePathname();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (pathname.startsWith("/auth") || pathname.startsWith("/onboarding")) {
+    return null;
+  }
+
+  return (
+    <>
+      <MobileHeader />
+
+      <header className="sticky top-0 z-40 hidden md:flex">
+        <div className="flex items-center gap-4">
+          <Link href="/">
+            <Image src="/ostogether-logo.svg" alt="ost-logo" width={210} height={50} />
+          </Link>
+          <HeaderBreadcrumb />
+        </div>
+        
+        <nav className="flex items-center gap-2">
+          <SearchCommand />
+          <Link href="/dashboard/my-projects">
+            <Button variant="ghost" size="sm">Dashboard</Button>
+          </Link>
+          <Link href="/learn">
+            <Button variant="ghost" size="sm">Learn</Button>
+          </Link>
+          
+          {isAuthenticated ? <UserDropdown /> : (
+            <Link href="/auth/login">
+              <Button variant="outline">Sign In</Button>
+            </Link>
+          )}
+        </nav>
+      </header>
+    </>
+  );
+}
+```
+
+### Shared Utility Components
+
+```
+src/shared/components/shared/
+├── loading-spinner.component.tsx
+├── logo-display.component.tsx
+└── markdown-renderer.component.tsx
+```
+
+### SEO Components
+
+The project includes dynamic OG image generation:
+
+```
+src/shared/components/seo/
+├── image-metadata/
+│   ├── commons/       # Shared image generators
+│   ├── projects/      # Project OG images
+│   └── user/          # User profile OG images
+└── metadata-generator.tsx
+```
+
+## UI Primitives
+
+The project has **60+ UI components** built on Radix UI primitives, located in `src/shared/components/ui/`.
+
+### Component Categories
+
+<Tabs>
+  <Tab title="Forms">
+    Form-related UI components:
+    
+    - `button.tsx` - Button with variants and sizes
+    - `input.tsx` - Text input with validation states
+    - `textarea.tsx` - Multi-line text input
+    - `checkbox.tsx` - Checkbox with label
+    - `select.tsx` - Select dropdown
+    - `combobox.tsx` - Searchable select
+    - `calendar.tsx` - Date picker calendar
+    - `avatar-upload.tsx` - Image upload for avatars
+    - `banner-upload.tsx` - Cover image upload
+    - `draggable-list.tsx` - Drag-and-drop list
+  </Tab>
+  
+  <Tab title="Overlays">
+    Modal and overlay components:
+    
+    - `dialog.tsx` - Modal dialog
+    - `alert-dialog.tsx` - Confirmation dialog
+    - `confirm-dialog.tsx` - Custom confirm modal
+    - `popover.tsx` - Floating content
+    - `dropdown-menu.tsx` - Context menus
+    - `command.tsx` - Command palette
+    - `sonner.tsx` - Toast notifications
+  </Tab>
+  
+  <Tab title="Display">
+    Content display components:
+    
+    - `tabs.tsx` - Tab navigation
+    - `badge.tsx` - Status badges
+    - `avatar.tsx` - User avatars
+    - `separator.tsx` - Visual dividers
+    - `empty-state.tsx` - Empty state messaging
+    - `error-state.tsx` - Error boundaries
+    - `skeleton.tsx` - Loading placeholders
+    - `image-slider.component.tsx` - Image carousel
+    - `tech-stack-list.tsx` - Technology tags
+    - `category-list.tsx` - Category tags
+  </Tab>
+  
+  <Tab title="Navigation">
+    Navigation components:
+    
+    - `breadcrumb.tsx` - Breadcrumb navigation
+    - `breadcrumb-navigation.tsx` - Custom breadcrumbs
+    - `pagination.tsx` - Page pagination
+    - `data-table-pagination.component.tsx` - Table pagination
+  </Tab>
+  
+  <Tab title="Custom">
+    Application-specific components:
+    
+    - `user-dropdown.component.tsx` - User menu
+    - `feature-request-button.component.tsx` - Feedback widget
+    - `github-graph.component.tsx` - Contribution graph
+    - `markdown-display.component.tsx` - Markdown renderer
+    - `project-card.component.tsx` - Project preview cards
+    - `chapter-progress-card.tsx` - Learning progress
+  </Tab>
+</Tabs>
+
+### Button Component Example
+
+```tsx title="src/shared/components/ui/button.tsx"
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/shared/lib/utils";
+
+const buttonVariants = cva(
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-full font-medium text-sm tracking-tight outline-none transition-all focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        destructive: "bg-destructive/10 text-destructive hover:bg-destructive/15",
+        outline: "border bg-background hover:bg-accent hover:text-accent-foreground",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-muted",
+        ghost: "hover:bg-accent hover:text-accent-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "h-9 px-4 py-2",
+        sm: "h-8 gap-1.5 px-3",
+        lg: "h-10 px-6",
+        icon: "size-8 rounded-full p-2",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+);
+
+function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  ...props
+}: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & {
+  asChild?: boolean;
+}) {
+  const Comp = asChild ? Slot : "button";
+  return (
+    <Comp
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  );
+}
+
+export { Button, buttonVariants };
+```
+
+### Usage Examples
+
+<Tabs>
+  <Tab title="Button Variants">
+    ```tsx
+    import { Button } from "@/shared/components/ui/button";
+
+    // Default primary button
+    <Button>Create Project</Button>
+
+    // Outlined button
+    <Button variant="outline">Cancel</Button>
+
+    // Ghost button for subtle actions
+    <Button variant="ghost" size="sm">Dashboard</Button>
+
+    // Destructive action
+    <Button variant="destructive">Delete</Button>
+
+    // Icon button
+    <Button variant="ghost" size="icon">
+      <HiPlus />
+    </Button>
+
+    // As child (polymorphic)
+    <Button asChild>
+      <Link href="/projects">View Projects</Link>
+    </Button>
+    ```
+  </Tab>
+  
+  <Tab title="Dialog">
+    ```tsx
+    import {
+      Dialog,
+      DialogContent,
+      DialogHeader,
+      DialogTitle,
+      DialogTrigger,
+    } from "@/shared/components/ui/dialog";
+
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open Settings</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Account Settings</DialogTitle>
+        </DialogHeader>
+        {/* Dialog content */}
+      </DialogContent>
+    </Dialog>
+    ```
+  </Tab>
+  
+  <Tab title="Tabs">
+    ```tsx
+    import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
+
+    <Tabs value={tab} onValueChange={handleTabChange}>
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="contributing">Contributing</TabsTrigger>
+        <TabsTrigger value="issues" count={42}>
+          Open Issues
+        </TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="overview">
+        {/* Overview content */}
+      </TabsContent>
+      <TabsContent value="contributing">
+        {/* Contributing guidelines */}
+      </TabsContent>
+    </Tabs>
+    ```
+  </Tab>
+</Tabs>
+
+## Component Naming Conventions
+
+### File Naming
+
+- **UI Primitives**: `kebab-case.tsx` (e.g., `button.tsx`, `alert-dialog.tsx`)
+- **Feature Components**: `kebab-case.component.tsx` (e.g., `login-form.component.tsx`)
+- **View Components**: `kebab-case.view.tsx` (e.g., `project-detail.view.tsx`)
+
+### Component Naming
+
+- Use **PascalCase** for component names
+- Use descriptive names that indicate purpose
+- Prefix feature-specific components with feature name when appropriate
+
+```tsx
+// Good
+export default function ProjectHero({ project }: ProjectHeroProps) {}
+export function LoginForm() {}
+
+// Avoid
+export default function Component() {}
+export function Form() {}
+```
+
+## Component Patterns
+
+### Server vs Client Components
+
+```tsx
+// Server Component (default)
+export default async function ProjectPage({ params }: PageProps) {
+  const project = await getProject(params.projectId);
+  return <ProjectDetailView project={project} />;
+}
+
+// Client Component (uses hooks, interactivity)
+"use client";
+
+export default function ProjectDetailView({ project }: Props) {
+  const { tab, handleTabChange } = useTabNavigation("overview");
+  // ...
+}
+```
+
+### Composition Pattern
+
+Components are designed for composition:
+
+```tsx title="src/features/projects/views/project-detail.view.tsx"
+import TwoColumnLayout from "@/shared/components/layout/two-column-layout.component";
+
+export default function ProjectDetailView({ projectId }: Props) {
+  const { data: project } = useProject(projectId);
+  
+  return (
+    <TwoColumnLayout
+      sidebar={<ProjectSideBar project={project} />}
+      hero={<ProjectHero project={project} />}
+      mobileHeader={<ProjectMobileHero project={project} />}
+    >
+      <Tabs value={tab} onValueChange={handleTabChange}>
+        {/* Tab content */}
+      </Tabs>
+    </TwoColumnLayout>
+  );
+}
+```
+
+### Loading States
+
+Every feature provides skeleton loading states:
+
+```tsx
+if (!project && isLoading) {
+  return <SkeletonProjectDetail />;
+}
+
+if (!project && isError) {
+  return (
+    <ErrorState
+      message="An error has occurred while loading the project."
+      queryKey={["project", projectId]}
+      buttonText="Back to homepage"
+      href="/projects"
+    />
+  );
+}
+```
+
+## Accessibility
+
+All UI components are built on **Radix UI**, which provides:
+
+- Full keyboard navigation
+- ARIA attributes
+- Focus management
+- Screen reader support
+
+```tsx
+<Button aria-label="Create new project">
+  <HiPlus aria-hidden="true" />
+</Button>
+```
+
+## Styling Guidelines
+
+### Utility Classes
+
+Use Tailwind utilities directly in components:
+
+```tsx
+<div className="flex items-center justify-between gap-4 rounded-lg border p-4">
+  {/* Component content */}
+</div>
+```
+
+### Class Merging
+
+Use the `cn()` utility to merge classes properly:
+
+```tsx
+import { cn } from "@/shared/lib/utils";
+
+function Component({ className }: Props) {
+  return (
+    <div className={cn("default-classes", className)}>
+      {/* Content */}
+    </div>
+  );
+}
+```
+
+### Responsive Design
+
+Use Tailwind's responsive prefixes:
+
+```tsx
+<div className="flex flex-col md:flex-row gap-4 md:gap-8">
+  <aside className="w-full md:w-64">Sidebar</aside>
+  <main className="flex-1">Content</main>
+</div>
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Features" icon="puzzle-piece" href="/development/frontend/features">
+    Explore feature modules and their hooks
+  </Card>
+  <Card title="Routing" icon="route" href="/development/frontend/routing">
+    Learn about the App Router structure
+  </Card>
+</CardGroup>

@@ -1,0 +1,279 @@
+---
+title: Project Claiming
+description: Claim ownership of your open-source projects on OpenSource Together to manage how they're presented to the contributor community.
+---
+
+Project claiming allows you to take ownership of projects on OpenSource Together, giving you control over project presentation, updates, and community engagement.
+
+## What Is Project Claiming?
+
+Project claiming is the process of verifying and establishing ownership of an open-source project listed on the platform. Once claimed, you gain full control over the project's presence on OpenSource Together.
+
+<CardGroup cols={2}>
+  <Card title="Verify Ownership" icon="shield-check">
+    Prove you're the legitimate maintainer of the project
+  </Card>
+  <Card title="Control Presentation" icon="pen-to-square">
+    Edit how your project appears to potential contributors
+  </Card>
+  <Card title="Manage Visibility" icon="eye">
+    Publish or unpublish your project at any time
+  </Card>
+  <Card title="Update Information" icon="arrows-rotate">
+    Keep project details current as your repository evolves
+  </Card>
+</CardGroup>
+
+## Who Can Claim Projects?
+
+You can claim a project if you:
+
+- Are the repository owner on GitHub or GitLab
+- Have admin/maintainer permissions on the repository
+- Can verify your connection to the project through your authenticated account
+
+<Info>
+Project claiming requires authentication. You must be signed in with the same GitHub or GitLab account that owns or has admin access to the repository.
+</Info>
+
+## How to Claim a Project
+
+### Step 1: Find the Project
+
+Locate the project you want to claim:
+
+- Browse the project discovery page
+- Search for your project by name
+- Navigate directly if you know the project URL
+
+### Step 2: Initiate the Claim
+
+On the project page, look for the "Claim Project" option (available only for unclaimed projects).
+
+### Step 3: Verify Ownership
+
+The claiming process verifies your ownership through:
+
+```typescript
+// The platform validates your claim request
+const claimedProject = await claimProject(projectId);
+```
+
+The system checks:
+- Your authenticated account matches the repository owner
+- You have proper permissions on the linked repository
+- The project hasn't already been claimed
+
+### Step 4: Claim Confirmed
+
+Once verified, you immediately become the project owner with full management capabilities.
+
+<Note>
+Claims are processed instantly if you're authenticated with the repository owner account. There's no waiting period or manual approval required.
+</Note>
+
+## Benefits of Claiming Projects
+
+### Full Edit Control
+
+As the project owner, you can:
+
+- Update project title and description
+- Modify tech stack and category assignments
+- Add or change social media links
+- Upload custom logos and cover images
+- Edit repository details
+
+### Publication Management
+
+Control your project's visibility:
+
+```typescript
+// Toggle publication status
+await updateProjectPublishedStatus(projectId, project, published);
+```
+
+- **Published**: Project appears in discovery and search results
+- **Unpublished**: Project is hidden from public view but remains in your dashboard
+
+<Tip>
+Use unpublished status during major updates or when you're not actively seeking contributors.
+</Tip>
+
+### Dashboard Access
+
+Claimed projects appear in your personal dashboard:
+
+- View all your projects in one place
+- Quick access to edit and manage each project
+- Monitor project statistics and activity
+- Track contributor engagement
+
+### Logo and Branding
+
+Customize your project's visual identity:
+
+```typescript
+// Update project logo
+await updateProjectLogo(projectId, logoFile);
+
+// Add cover images
+await updateProjectCover(projectId, coverFile);
+```
+
+- Upload custom logos (recommended: square format, 512x512px)
+- Add multiple cover images to showcase your project
+- Delete or replace images anytime
+
+## Managing Claimed Projects
+
+### Editing Project Details
+
+Access the project edit page to modify:
+
+1. **Basic Information**:
+   - Project title
+   - Description
+   - Repository URL
+
+2. **Categorization**:
+   - Tech stack tags
+   - Project categories
+
+3. **Social Links**:
+   - GitHub/GitLab URL
+   - Discord server
+   - Twitter profile
+   - LinkedIn page
+   - Project website
+
+4. **Media**:
+   - Project logo
+   - Cover images and screenshots
+
+### Publishing and Unpublishing
+
+Toggle your project's visibility:
+
+- **Publish**: Make the project visible in discovery, search, and trending lists
+- **Unpublish**: Hide the project from public view while keeping it in your dashboard
+
+<Warning>
+Unpublishing removes your project from all public listings. Direct links to the project page may still be accessible depending on your settings.
+</Warning>
+
+### Deleting Projects
+
+If you need to remove a project entirely:
+
+```typescript
+// Permanently delete a project
+await deleteProject(projectId);
+```
+
+- Deletes the project entry from OpenSource Together
+- Removes all associated media (logos, images)
+- Cannot be undone - you'll need to re-import if you change your mind
+
+<Warning>
+Project deletion is permanent. Consider unpublishing instead if you might want to restore the project later.
+</Warning>
+
+## Claiming vs. Importing
+
+### Claiming
+
+- For projects already listed on the platform
+- Verifies you own the existing entry
+- Takes over management of the current project page
+- Preserves any existing data on the platform
+
+### Importing
+
+- For projects not yet on the platform
+- Creates a brand new project entry
+- You automatically become the owner
+- Pulls fresh data from your repository
+
+If your project isn't listed yet, use the [import feature](/features/import-repositories) instead of claiming.
+
+## Common Claiming Scenarios
+
+### Scenario 1: Project Added by Someone Else
+
+Someone discovered your project and added it to OpenSource Together:
+
+1. Sign in with your repository owner account
+2. Navigate to your project's page
+3. Click "Claim Project"
+4. Ownership transfers to you immediately
+
+### Scenario 2: Importing Your Own Project
+
+When you import a repository:
+
+- You automatically become the owner (no claiming needed)
+- Full management access is granted immediately
+- The project appears in your dashboard
+
+### Scenario 3: Transfer of Ownership
+
+If repository ownership changes:
+
+- The new repository owner can claim the project
+- Previous owner loses management access
+- Project ownership follows repository ownership
+
+## Troubleshooting
+
+### Can't Claim Project
+
+**Issue**: Claim button doesn't appear or claim fails
+
+**Solutions**:
+- Verify you're signed in with the correct GitHub/GitLab account
+- Ensure your account owns or has admin access to the repository
+- Check that the project hasn't already been claimed
+- Confirm the repository URL matches your account
+
+### Ownership Verification Failed
+
+**Issue**: Platform can't verify your ownership
+
+**Solutions**:
+- Re-authenticate with your Git provider
+- Check repository permissions in GitHub/GitLab settings
+- Ensure the repository is public and accessible
+- Contact support if you believe you should have access
+
+### Lost Access After Repository Transfer
+
+**Issue**: You transferred the repository and lost project ownership
+
+**Solutions**:
+- If you're the new owner, claim the project with your authenticated account
+- If you transferred ownership to someone else, they need to claim it
+- Previous owners cannot reclaim after legitimate ownership transfer
+
+## Best Practices
+
+1. **Claim Quickly**: Claim your projects as soon as you find them on the platform to maintain control
+2. **Keep Information Updated**: Regularly review and update project details to stay current
+3. **Use Quality Images**: Upload professional logos and screenshots to attract contributors
+4. **Publish When Ready**: Don't publish until your project page is complete and polished
+5. **Monitor Your Dashboard**: Check your claimed projects regularly for updates and engagement
+
+<Tip>
+After claiming, take a few minutes to review all project details. Information may have changed since the project was first added to the platform.
+</Tip>
+
+## Security and Verification
+
+Project claiming is secure and verified:
+
+- **OAuth Authentication**: Uses official GitHub/GitLab OAuth for verification
+- **Permission Checking**: Validates repository access before granting ownership
+- **No Manual Review**: Automated verification means instant claiming for legitimate owners
+- **Audit Trail**: Platform tracks ownership changes for security
+
+Only authenticated users with verified repository access can successfully claim projects.

@@ -1,0 +1,219 @@
+---
+title: Import Repositories
+description: Easily import your open-source repositories from GitHub or GitLab to OpenSource Together in just a few clicks.
+---
+
+OpenSource Together makes it simple to import your repositories from GitHub or GitLab, automatically fetching project details and preparing them for the community.
+
+## Supported Providers
+
+<CardGroup cols={2}>
+  <Card title="GitHub" icon="github">
+    Import public repositories directly from your GitHub account
+  </Card>
+  <Card title="GitLab" icon="gitlab">
+    Import public repositories from your GitLab account
+  </Card>
+</CardGroup>
+
+## How Repository Import Works
+
+The import process is streamlined into simple steps:
+
+1. **Select Provider**: Choose GitHub or GitLab as your source
+2. **Browse Repositories**: View all your accessible repositories
+3. **Select Repository**: Pick the repository you want to import
+4. **Auto-fetch Details**: The platform automatically retrieves repository information
+5. **Confirm & Customize**: Review and customize project details before publishing
+
+<Info>
+The import process automatically fetches repository metadata, including description, languages, stars, forks, and more.
+</Info>
+
+## Import Process
+
+### Step 1: Choose Your Provider
+
+Navigate to the project creation flow and select your Git provider:
+
+- **GitHub**: `/projects/create/github/import`
+- **GitLab**: `/projects/create/gitlab/import`
+
+### Step 2: Select a Repository
+
+The platform fetches your repositories using the Git user repos service:
+
+```typescript
+// The service retrieves your repositories
+const repos = await getGitUserRepositories({
+  provider: "github" // or "gitlab"
+});
+```
+
+You'll see a list of your public repositories with:
+- Repository name
+- Description
+- Primary language
+- Star count
+- Last updated date
+
+<Note>
+Only public repositories can be imported to OpenSource Together. Private repositories are not accessible through the import flow.
+</Note>
+
+### Step 3: Repository Summary Fetch
+
+Once you select a repository, the platform automatically retrieves comprehensive details:
+
+**Basic Information**:
+- Repository name and description
+- Owner details and avatar
+- Creation, update, and last push dates
+- Repository URL and HTML URL
+
+**Repository Metrics**:
+- Stars count
+- Forks count
+- Open issues count
+- Pull requests count
+- Subscribers count
+- License information
+
+**Technical Details**:
+- Programming languages used (with percentages)
+- Repository tags/topics
+- README content
+- CONTRIBUTING file (if available)
+- Code of Conduct file (if available)
+
+**Community Activity**:
+- Contributors list with contribution counts
+- Recent issues with labels and status
+- Recent pull requests
+- Issue labels available in the repository
+
+### Step 4: Confirm and Customize
+
+After fetching repository details, you're taken to the confirmation page where you can:
+
+1. **Review Auto-Filled Data**: Check the automatically imported information
+2. **Add Custom Details**: Enhance the project with additional context
+3. **Set Tech Stack**: Confirm or modify detected technologies
+4. **Choose Categories**: Select relevant project categories
+5. **Add Social Links**: Include Discord, Twitter, LinkedIn, or website URLs
+6. **Upload Logo**: Add custom branding (optional)
+7. **Add Screenshots**: Upload images showcasing your project (optional)
+
+<Tip>
+The platform pre-fills most fields from your repository data, but you can customize everything to better represent your project to potential contributors.
+</Tip>
+
+## What Gets Imported
+
+### Automatically Imported
+
+These fields are automatically populated from your repository:
+
+- Project title (from repository name)
+- Description (from repository description)
+- Repository URL
+- Provider type (GitHub or GitLab)
+- Repository statistics (stars, forks, issues)
+- Primary programming languages
+- License information
+- README content
+- Contribution guidelines
+- Code of Conduct
+- Contributors list
+- Recent activity (issues, PRs)
+
+### Manual Configuration
+
+You'll need to manually configure:
+
+- **Categories**: Select up to 6 relevant categories
+- **Tech Stack**: Confirm or add specific technologies/frameworks
+- **Social Links**: Add community channels (Discord, Twitter, etc.)
+- **Website URL**: Link to your project's website if available
+- **Logo**: Upload custom project branding
+- **Cover Images**: Add screenshots or promotional images
+- **Publication Status**: Choose whether to publish immediately or save as draft
+
+## Provider-Specific Features
+
+### GitHub Import
+
+When importing from GitHub:
+- Full access to GitHub-specific repository features
+- GitHub issues and pull requests are fetched and displayed
+- GitHub contributors are automatically listed
+- Repository topics become suggested categories
+
+### GitLab Import
+
+When importing from GitLab:
+- Support for GitLab-hosted repositories
+- GitLab issues and merge requests are retrieved
+- GitLab contributors are included
+- Project tags are used for categorization
+
+## After Import
+
+Once you've confirmed and created your project:
+
+1. **Ownership Assigned**: You automatically become the project owner
+2. **Dashboard Access**: The project appears in your "My Projects" dashboard
+3. **Edit Anytime**: Update project details whenever needed
+4. **Publish Control**: Toggle publication status to show/hide from discovery
+5. **Sync Updates**: Future updates to your repository won't auto-sync (you control all changes)
+
+<Info>
+Imported projects don't automatically sync with your repository. You have full control over when and how to update project information on the platform.
+</Info>
+
+## Best Practices
+
+### Before Importing
+
+1. **Update Your README**: Ensure your repository has a clear, comprehensive README
+2. **Add CONTRIBUTING.md**: Include contribution guidelines to help new contributors
+3. **Set Up Labels**: Use issue labels to categorize good first issues
+4. **Add Topics**: Tag your GitHub repo with relevant topics for better categorization
+
+### During Import
+
+1. **Review Auto-Filled Data**: Check that imported information is accurate
+2. **Select Accurate Categories**: Choose categories that truly represent your project
+3. **Add Social Links**: Include community channels to help contributors connect
+4. **Upload Quality Images**: Use clear logos and screenshots to make your project stand out
+
+### After Import
+
+1. **Publish When Ready**: Don't publish until your project page is complete and polished
+2. **Monitor Activity**: Check your project page for new contributors and questions
+3. **Update Regularly**: Keep project information current as your repository evolves
+4. **Engage Contributors**: Respond to inquiries and welcome new contributors
+
+<Warning>
+Make sure you have the rights to represent the project on OpenSource Together. Only import repositories you own or have explicit permission to promote.
+</Warning>
+
+## Troubleshooting
+
+### Repository Not Showing
+
+- Ensure the repository is public (private repos cannot be imported)
+- Check that you're authenticated with the correct provider account
+- Verify you have access permissions to the repository
+
+### Import Fails
+
+- Confirm the repository URL is valid and accessible
+- Check that the repository hasn't been deleted or made private
+- Try refreshing the repository list
+
+### Missing Data
+
+- Some fields may be empty if not present in your repository
+- You can manually fill in any missing information during confirmation
+- README or CONTRIBUTING files must exist in the repository to be imported

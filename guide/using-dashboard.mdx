@@ -1,0 +1,186 @@
+---
+title: Using the Dashboard
+description: Learn how to manage your open-source projects, track activity, and control project visibility using the OpenSource Together dashboard.
+---
+
+## Overview
+
+The dashboard is your central hub for managing claimed projects on OpenSource Together. Access it at `/dashboard/my-projects` after signing in.
+
+<Note>
+  The dashboard is only accessible to authenticated users who have claimed at least one project.
+</Note>
+
+## Dashboard Layout
+
+The dashboard features:
+
+- **Dashboard Sidebar** - Navigation to different sections (My Projects, Settings)
+- **Dashboard Heading** - Page title and description
+- **Projects Table** - List of all your claimed projects
+- **Pagination Controls** - Navigate through multiple pages of projects
+
+## My Projects Table
+
+Your projects are displayed in a table with the following columns:
+
+<CardGroup cols={2}>
+  <Card title="Project Info" icon="folder">
+    Project logo, title, and basic details
+  </Card>
+  
+  <Card title="Open Issues" icon="circle-dot">
+    Number of open issues in the repository
+  </Card>
+  
+  <Card title="Status Badge" icon="tag">
+    Published or Unpublished status indicator
+  </Card>
+  
+  <Card title="Created Date" icon="calendar">
+    When the project was added to the platform
+  </Card>
+</CardGroup>
+
+## Project Actions
+
+Each project row includes an actions menu with the following options:
+
+### View Project
+Click on any project row to navigate to the project detail page.
+
+### Toggle Publish Status
+Control whether your project is visible in the public catalog:
+
+<Steps>
+  <Step title="Open Actions Menu">
+    Click the actions button (three dots) on the project row.
+  </Step>
+  
+  <Step title="Toggle Visibility">
+    Select "Publish" or "Unpublish" depending on current status.
+  </Step>
+  
+  <Step title="Confirm Changes">
+    The status badge updates immediately to reflect the change.
+  </Step>
+</Steps>
+
+<Info>
+  **Published** projects appear in the public project catalog and can be discovered by all users. **Unpublished** projects are hidden from the public but remain in your dashboard.
+</Info>
+
+### Edit Project
+Modify project details, descriptions, images, and metadata:
+
+1. Click "Edit" from the actions menu
+2. Update project information in the edit form
+3. Save changes to update the project
+
+### Delete Project
+Permanently remove a project from the platform:
+
+<Warning>
+  Deleting a project is irreversible. The project will be removed from your dashboard and the public catalog.
+</Warning>
+
+<Steps>
+  <Step title="Select Delete">
+    Click "Delete" from the actions menu.
+  </Step>
+  
+  <Step title="Confirm Deletion">
+    A confirmation dialog appears with the project title. Review carefully.
+  </Step>
+  
+  <Step title="Confirm Action">
+    Click "Delete Project" to permanently remove it.
+  </Step>
+</Steps>
+
+## Status Badges
+
+Projects display status badges indicating their visibility:
+
+- **Published** (blue badge) - Visible to all users in the project catalog
+- **Unpublished** (gray badge) - Hidden from public, visible only to you
+
+## Repository Statistics
+
+The dashboard automatically fetches and displays:
+
+- **Open Issues Count** - Live count of open issues from GitHub/GitLab
+- **Repository Summary** - Stars, forks, and language statistics
+
+<Tip>
+  Repository statistics update automatically. If you see a loading state, the dashboard is fetching the latest data from GitHub or GitLab.
+</Tip>
+
+## Pagination
+
+When you have many projects, the dashboard displays them across multiple pages:
+
+- Default: 7 projects per page
+- Use the pagination controls at the bottom to navigate
+- Page numbers appear in the URL (e.g., `?page=2&per_page=7`)
+
+## Empty State
+
+If you haven't claimed any projects yet, you'll see:
+
+- "No projects" message
+- "Create a project" button that redirects to `/projects/create`
+
+## Creating New Projects
+
+To add a new project to your dashboard:
+
+<Steps>
+  <Step title="Click Create Project">
+    Click the "Create a project" button from the empty state or navigation.
+  </Step>
+  
+  <Step title="Choose Provider">
+    Select GitHub or GitLab as your import source.
+  </Step>
+  
+  <Step title="Import Repository">
+    Connect your account and import a repository.
+  </Step>
+  
+  <Step title="Complete Setup">
+    Fill in project details, categories, and tech stack.
+  </Step>
+</Steps>
+
+<Note>
+  You must have GitHub or GitLab connected to create projects. The platform will prompt you to link your account if not already connected.
+</Note>
+
+## Dashboard Settings
+
+Access settings from the dashboard sidebar to:
+
+- Manage connected accounts (GitHub, GitLab)
+- Update profile information
+- Configure preferences
+
+## Activity Tracking
+
+The dashboard helps you track:
+
+- Number of open issues across all projects
+- Project creation dates
+- Publishing status changes
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Claiming Projects" icon="user-check" href="/guide/claiming-projects">
+    Learn how to claim ownership of repositories
+  </Card>
+  
+  <Card title="Discovering Projects" icon="magnifying-glass" href="/guide/discovering-projects">
+    Explore the project catalog
+  </Card>
+</CardGroup>

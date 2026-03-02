@@ -1,0 +1,208 @@
+---
+title: Authentication
+description: Learn how authentication works in OpenSource Together using Better Auth with OAuth providers.
+---
+
+OpenSource Together uses [Better Auth](https://www.better-auth.com/) for authentication with GitHub and GitLab OAuth providers.
+
+## Authentication Client
+
+The authentication client is configured in `src/shared/lib/auth-client.ts` and imported in service functions:
+
+```typescript
+import { authClient } from "@/shared/lib/auth-client";
+```
+
+## OAuth Sign In
+
+Users authenticate using GitHub or GitLab OAuth:
+
+### Sign In with Provider
+
+```typescript
+export const signInWithProvider = async (provider: string): Promise<void> => {
+  try {
+    await authClient.signIn.social({
+      provider,
+      callbackURL: `${window.location.origin}/onboarding`,
+    });
+  } catch (error) {
+    console.error("signInWithProvider error:", error);
+    throw error;
+  }
+};
+```
+
+<ParamField path="provider" type="string" required>
+  OAuth provider identifier: `"github"` or `"gitlab"`
+</ParamField>
+
+<ParamField path="callbackURL" type="string">
+  URL to redirect after successful authentication. Defaults to `/onboarding`
+</ParamField>
+
+### Example Usage
+
+```typescript
+import { signInWithProvider } from "@/features/auth/services/auth.service";
+
+// Sign in with GitHub
+await signInWithProvider("github");
+
+// Sign in with GitLab
+await signInWithProvider("gitlab");
+```
+
+## Session Management
+
+Authentication uses session-based cookies. All API requests include credentials:
+
+```typescript
+const response = await fetch(`${API_BASE_URL}/users/me`, {
+  method: "GET",
+  credentials: "include",
+});
+```
+
+### Get Current User
+
+Retrieve the authenticated user's profile:
+
+```typescript
+export const getCurrentUser = async (): Promise<Profile | null> => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/users/me`, {
+      method: "GET",
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.message || "Failed to fetch user profile");
+    }
+
+    const apiResponse = await response.json();
+    return apiResponse.data || null;
+  } catch (error) {
+    console.error("Error fetching current user:", error);
+    throw error;
+  }
+};
+```
+
+<ResponseField name="data" type="Profile | null">
+  User profile data or null if not authenticated
+</ResponseField>
+
+## Account Linking
+
+Users can link additional OAuth providers to their account:
+
+### Link Social Account
+
+```typescript
+export const linkSocialAccount = async (
+  provider: string,
+  callbackURL?: string
+): Promise<void> => {
+  try {
+    await authClient.linkSocial({
+      provider,
+      callbackURL:
+        callbackURL || `${window.location.origin}/dashboard/settings`,
+    });
+  } catch (error) {
+    console.error("linkSocialAccount error:", error);
+    throw error;
+  }
+};
+```
+
+<ParamField path="provider" type="string" required>
+  OAuth provider to link: `"github"` or `"gitlab"`
+</ParamField>
+
+<ParamField path="callbackURL" type="string">
+  Redirect URL after linking. Defaults to `/dashboard/settings`
+</ParamField>
+
+### Unlink Social Account
+
+```typescript
+export const unlinkSocialAccount = async (
+  providerId: string
+): Promise<void> => {
+  try {
+    await authClient.unlinkAccount({
+      providerId,
+    });
+  } catch (error) {
+    console.error("unlinkSocialAccount error:", error);
+    throw error;
+  }
+};
+```
+
+<ParamField path="providerId" type="string" required>
+  The provider ID to unlink from the user's account
+</ParamField>
+
+## Sign Out
+
+End the user's session and redirect to home:
+
+```typescript
+export const logout = async (): Promise<void> => {
+  try {
+    await authClient.signOut();
+    if (typeof window !== "undefined") window.location.replace("/");
+  } catch (error) {
+    console.error("logout error:", error);
+    throw error;
+  }
+};
+```
+
+## Delete Account
+
+Permanently delete the user's account:
+
+```typescript
+export const deleteAccount = async (): Promise<void> => {
+  try {
+    await authClient.deleteUser({
+      callbackURL: window.location.origin,
+    });
+  } catch (error) {
+    console.error("deleteAccount error:", error);
+    throw error;
+  }
+};
+```
+
+<Warning>
+  Account deletion is permanent and cannot be undone. All user data will be removed.
+</Warning>
+
+## Authentication Flow
+
+1. User clicks "Sign in with GitHub" or "Sign in with GitLab"
+2. `signInWithProvider()` redirects to OAuth provider
+3. User authorizes the application
+4. Provider redirects back to `callbackURL` (defaults to `/onboarding`)
+5. Better Auth creates session cookie
+6. Subsequent API requests include `credentials: "include"` to send session cookie
+7. Backend validates session and returns user data
+
+## Protected Routes
+
+Use `getCurrentUser()` to check authentication status:
+
+```typescript
+const user = await getCurrentUser();
+
+if (!user) {
+  // Redirect to login
+  window.location.href = "/login";
+}
+```

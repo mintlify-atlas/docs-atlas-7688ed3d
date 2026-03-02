@@ -1,0 +1,193 @@
+---
+title: Contributing Guide
+description: Learn how to contribute to OpenSource Together and help us build the best platform for open-source discovery and growth.
+---
+
+We're excited that you're interested in contributing to OpenSource Together! This guide will walk you through the process of setting up your development environment and submitting your first contribution.
+
+## Join Our Community
+
+Before you start contributing, we recommend joining our [Discord community](https://discord.com/invite/4ZDhm3dQAC). It's a great place to ask questions, get feedback on your ideas, and connect with other contributors.
+
+## Prerequisites
+
+Make sure you have the following installed:
+
+- **Node.js** (version 20.0.0 or higher)
+- **pnpm** (for package management)
+
+If you don't have pnpm installed, you can install it globally:
+
+```bash
+npm install -g pnpm
+```
+
+## Contribution Workflow
+
+<Steps>
+  <Step title="Fork the repository">
+    Navigate to the [OpenSource Together repository](https://github.com/opensource-together/opensource-together) and click the "Fork" button in the top right corner.
+  </Step>
+
+  <Step title="Clone your fork">
+    Clone your forked repository to your local machine:
+
+    <CodeGroup>
+      ```bash HTTPS
+      git clone https://github.com/YOUR_USERNAME/opensource-together.git
+      ```
+
+      ```bash SSH
+      git clone git@github.com:YOUR_USERNAME/opensource-together.git
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Navigate to the project directory">
+    ```bash
+    cd opensource-together
+    ```
+  </Step>
+
+  <Step title="Set up environment variables">
+    Copy the example environment file and configure your local environment:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    Update the `.env` file with your local configuration.
+  </Step>
+
+  <Step title="Install dependencies">
+    Install the project dependencies using pnpm:
+
+    ```bash
+    pnpm install
+    ```
+
+    This will also set up Husky git hooks automatically.
+  </Step>
+
+  <Step title="Create a new branch">
+    Create a new branch for your feature or bug fix:
+
+    <CodeGroup>
+      ```bash Feature
+      git checkout -b feature/your-feature-name
+      ```
+
+      ```bash Bug Fix
+      git checkout -b fix/your-bug-fix
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Start the development server">
+    Run the development server to see your changes in real-time:
+
+    ```bash
+    pnpm dev
+    ```
+
+    The application will be available at `http://localhost:3000`.
+  </Step>
+
+  <Step title="Make your changes">
+    Make your changes to the codebase. Follow our code style and conventions.
+  </Step>
+
+  <Step title="Test your changes">
+    Before committing, make sure your code passes all checks:
+
+    ```bash
+    # Run type checking
+    pnpm type-check
+    ```
+
+    ```bash
+    # Run linting
+    pnpm lint
+    ```
+
+    If you need to auto-fix linting issues:
+
+    ```bash
+    pnpm lint:write
+    ```
+  </Step>
+
+  <Step title="Commit your changes">
+    Commit your changes with a descriptive commit message:
+
+    ```bash
+    git add .
+    git commit -m "feat: add your feature description"
+    ```
+
+    Our pre-commit hook will automatically run Biome to check and fix your code. If any files are modified by Biome, they'll be automatically restaged.
+  </Step>
+
+  <Step title="Push to your fork">
+    Push your changes to your forked repository:
+
+    ```bash
+    git push origin your-branch-name
+    ```
+  </Step>
+
+  <Step title="Create a pull request">
+    Go to the original [OpenSource Together repository](https://github.com/opensource-together/opensource-together) and click "New Pull Request". Select your fork and branch, then provide a clear description of your changes.
+
+    In your pull request description:
+    - Explain what changes you made and why
+    - Reference any related issues
+    - Include screenshots if you made UI changes
+  </Step>
+</Steps>
+
+## Development Commands
+
+Here are the key commands you'll use during development:
+
+| Command | Description |
+|---------|-------------|
+| `pnpm dev` | Start the development server with Turbopack |
+| `pnpm build` | Build the application for production |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | Check code for linting errors using Biome |
+| `pnpm lint:write` | Auto-fix linting errors with Biome |
+| `pnpm type-check` | Run TypeScript type checking |
+| `pnpm preview` | Build and start the production server |
+
+## Code Quality
+
+We use several tools to maintain code quality:
+
+- **Biome**: For linting and formatting code
+- **TypeScript**: For type safety
+- **Husky**: For git hooks that run checks before commits
+
+The pre-commit hook automatically runs Biome to check and fix your code, so make sure pnpm is installed before committing.
+
+## Code Style
+
+Our codebase uses Biome with specific configurations:
+
+- **Indentation**: 2 spaces
+- **Line width**: 80 characters
+- **Quotes**: Double quotes
+- **Semicolons**: Always
+- **Trailing commas**: ES5 style
+
+Biome will automatically format your code according to these rules when you commit.
+
+## Getting Help
+
+If you have questions or need help:
+
+- Join our [Discord community](https://discord.com/invite/4ZDhm3dQAC)
+- Open an issue on GitHub
+- Check existing issues and pull requests for similar discussions
+
+Thank you for contributing to OpenSource Together!

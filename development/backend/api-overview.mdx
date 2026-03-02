@@ -1,0 +1,182 @@
+---
+title: API Overview
+description: Learn about the OpenSource Together backend API architecture, configuration, and response handling.
+---
+
+The OpenSource Together backend API provides RESTful endpoints for managing projects, user authentication, repositories, and platform features.
+
+## Base URL
+
+The API base URL is configured through environment variables:
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
+
+In your frontend code, import the base URL from the config:
+
+```typescript
+import { API_BASE_URL } from "@/config/config";
+```
+
+## Making Requests
+
+All API requests from the frontend include credentials for session-based authentication:
+
+```typescript
+const response = await fetch(`${API_BASE_URL}/projects`, {
+  method: "GET",
+  credentials: "include",
+});
+```
+
+### Request Configuration
+
+<ParamField body="credentials" type="string" default="include">
+  Always set to `"include"` to send session cookies with cross-origin requests
+</ParamField>
+
+<ParamField body="headers" type="object">
+  For JSON requests, include `Content-Type: application/json`
+</ParamField>
+
+### Example POST Request
+
+```typescript
+const response = await fetch(`${API_BASE_URL}/projects`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  credentials: "include",
+  body: JSON.stringify(projectData),
+});
+```
+
+## Response Format
+
+API responses follow a consistent structure:
+
+### Success Response
+
+```json
+{
+  "data": {
+    // Response payload
+  }
+}
+```
+
+<ResponseField name="data" type="object | array">
+  The response payload containing the requested resource(s)
+</ResponseField>
+
+### Paginated Response
+
+For list endpoints that support pagination:
+
+```json
+{
+  "data": [],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 100,
+    "totalPages": 5
+  }
+}
+```
+
+<ResponseField name="pagination" type="object">
+  Pagination metadata for list responses
+  
+  <ResponseField name="page" type="number">
+    Current page number (1-indexed)
+  </ResponseField>
+  
+  <ResponseField name="limit" type="number">
+    Number of items per page
+  </ResponseField>
+  
+  <ResponseField name="total" type="number">
+    Total number of items across all pages
+  </ResponseField>
+  
+  <ResponseField name="totalPages" type="number">
+    Total number of pages
+  </ResponseField>
+</ResponseField>
+
+## Error Handling
+
+All service functions implement consistent error handling:
+
+```typescript
+if (!response.ok) {
+  const error = await response.json();
+  throw new Error(error.message || "Error fetching projects");
+}
+```
+
+### Error Response Format
+
+```json
+{
+  "message": "Error description"
+}
+```
+
+<ResponseField name="message" type="string">
+  Human-readable error message describing what went wrong
+</ResponseField>
+
+### Example Error Handling
+
+From `project.service.ts:47-50`:
+
+```typescript
+try {
+  const response = await fetch(url, {
+    method: "GET",
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.message || "Error fetching projects");
+  }
+
+  const apiResponse = await response.json();
+  return apiResponse;
+} catch (error) {
+  console.error("Error while sending the request to the API:", error);
+  throw error;
+}
+```
+
+## Service Layer Architecture
+
+API calls are organized in service files by feature domain:
+
+- `src/features/projects/services/project.service.ts` - Project operations
+- `src/features/auth/services/auth.service.ts` - Authentication
+- `src/shared/services/` - Shared services (categories, tech stacks, git repos)
+
+Each service exports typed functions that handle API communication, error handling, and response transformation.
+
+## Environment Configuration
+
+Configure these environment variables in your `.env.local`:
+
+```bash
+# API Configuration
+NEXT_PUBLIC_API_URL=http://localhost:4000
+INTERNAL_SERVER_API_URL=http://localhost:4000
+
+# Frontend URL
+NEXT_PUBLIC_FRONTEND_URL=http://localhost:3000
+```
+
+<Note>
+  The `NEXT_PUBLIC_` prefix makes these variables accessible in browser code.
+</Note>

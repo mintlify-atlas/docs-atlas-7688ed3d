@@ -1,0 +1,198 @@
+---
+title: Project Discovery
+description: Search, filter, and explore open-source projects using powerful discovery tools designed to help you find the right opportunities.
+---
+
+Project discovery on OpenSource Together makes it effortless to find open-source projects that match your interests, skills, and contribution goals.
+
+## Discovery Features
+
+<CardGroup cols={2}>
+  <Card title="Advanced Filtering" icon="filter">
+    Filter projects by tech stack, categories, and publication status
+  </Card>
+  <Card title="Multiple Sort Options" icon="arrow-up-arrow-down">
+    Order projects by creation date, title, or trending status
+  </Card>
+  <Card title="Trending Projects" icon="fire">
+    Discover what's hot in the open-source community
+  </Card>
+  <Card title="Infinite Scroll" icon="arrows-down">
+    Browse projects seamlessly with automatic pagination
+  </Card>
+</CardGroup>
+
+## Filtering Projects
+
+Use the discovery filters to narrow down projects based on your preferences.
+
+### By Tech Stack
+
+Filter projects by the technologies they use. You can select multiple tech stacks to find projects that match your skills or learning goals.
+
+```typescript
+// The platform supports filtering by multiple tech stacks
+const filters = {
+  techStacks: ["React", "TypeScript", "Node.js"],
+  // ... other filters
+};
+```
+
+<Info>
+Tech stack filtering helps you find projects using specific frameworks, languages, or tools you want to work with.
+</Info>
+
+### By Categories
+
+Projects are organized into categories representing different domains and focus areas. Filter by one or more categories to find projects aligned with your interests.
+
+```typescript
+// Example category filtering
+const filters = {
+  categories: ["Web Development", "Developer Tools"],
+  // ... other filters
+};
+```
+
+Available categories include:
+- Web Development
+- Mobile Development
+- Machine Learning & AI
+- DevOps & Infrastructure
+- Security & Privacy
+- Developer Tools
+- And many more...
+
+### By Publication Status
+
+Filter to show only published projects that are actively seeking contributors.
+
+```typescript
+const filters = {
+  published: true, // Show only published projects
+};
+```
+
+## Ordering Projects
+
+Sort discovered projects using multiple ordering options to find exactly what you're looking for.
+
+### Available Sort Options
+
+<Tabs>
+  <Tab title="Trending">
+    **Trending** (Default)
+    
+    Shows the most popular and active projects first. Trending projects are highlighted by the platform and typically have high community engagement.
+    
+    ```typescript
+    orderBy: "trending"
+    orderDirection: "desc"
+    ```
+  </Tab>
+  <Tab title="Creation Date">
+    **Created At**
+    
+    Sort by when projects were added to the platform. Useful for discovering new projects or browsing the oldest established ones.
+    
+    ```typescript
+    orderBy: "createdAt"
+    orderDirection: "desc" // or "asc"
+    ```
+  </Tab>
+  <Tab title="Alphabetical">
+    **Title**
+    
+    Sort projects alphabetically by name for easy browsing.
+    
+    ```typescript
+    orderBy: "title"
+    orderDirection: "asc" // or "desc"
+    ```
+  </Tab>
+</Tabs>
+
+### Sort Direction
+
+For each ordering option, you can choose the sort direction:
+
+- **Descending (desc)**: Default for most views - shows highest values first
+- **Ascending (asc)**: Shows lowest values first
+
+## Search and Browse Experience
+
+### Filter Search Bar
+
+The discovery hero section features an integrated filter search bar that lets you combine multiple filters:
+
+1. Select tech stacks from the available options
+2. Choose categories that interest you
+3. Set your preferred ordering
+4. Results update automatically as you change filters
+
+<Note>
+All filter changes update the URL, so you can bookmark or share your filtered views with others.
+</Note>
+
+### Infinite Scroll Loading
+
+Projects load automatically as you scroll down the page:
+
+- **Seamless Pagination**: No need to click "Next Page" buttons
+- **Load More Button**: Optionally load the next batch manually
+- **Smart Loading**: Only fetches new projects when needed
+
+<Info>
+Free users can browse up to 60 projects. Sign in to unlock unlimited project discovery.
+</Info>
+
+## Project Grid View
+
+Discovered projects display in an organized grid layout showing:
+
+- **Project Logo**: Visual branding for quick recognition
+- **Project Title**: Clear project name
+- **Description**: Brief overview of the project's purpose
+- **Tech Stack**: Technologies used in the project
+- **Repository Stats**: Stars, forks, open issues, and activity indicators
+- **Categories**: Project classification tags
+
+### Bookmarking Projects
+
+Save interesting projects for later by bookmarking them:
+
+- Click the bookmark icon on any project card
+- Access your bookmarked projects from your dashboard
+- Remove bookmarks anytime
+
+## URL-Based Filtering
+
+Filters are reflected in the URL, making it easy to:
+
+- **Share Filtered Views**: Send links to specific project searches
+- **Bookmark Searches**: Save frequently used filter combinations
+- **Navigate History**: Use browser back/forward to revisit previous searches
+
+Example URL with filters:
+```
+/?techStacks=React,TypeScript&categories=Web+Development&orderBy=trending
+```
+
+## Tips for Effective Discovery
+
+<Tip>
+Start broad and narrow down. Begin with category filtering, then add tech stack filters to refine your results.
+</Tip>
+
+1. **Combine Filters**: Use both tech stack and category filters together for precise results
+2. **Explore Trending**: Check trending projects regularly to see what's gaining traction
+3. **Try Different Orders**: Switch between trending, newest, and alphabetical to discover different projects
+4. **Bookmark Liberally**: Save interesting projects to review later when you're ready to contribute
+
+## Integration with Other Features
+
+Project discovery works seamlessly with:
+
+- **AI Recommendations**: Get personalized suggestions based on your profile
+- **Project Details**: Click any project to view full details, issues, and contribution guidelines
+- **Your Dashboard**: Track projects you've bookmarked or contributed to

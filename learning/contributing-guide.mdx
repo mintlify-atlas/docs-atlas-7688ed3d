@@ -1,0 +1,424 @@
+---
+title: Contributing to Open Source
+description: A practical, step-by-step guide to making your first open source contribution and becoming a regular contributor
+---
+
+Contributing to open source is one of the most valuable learning experiences in software development. This guide walks you through the entire process, from finding your first project to becoming a regular contributor.
+
+Based on the Hands-On learning track, this guide provides practical steps you can follow today.
+
+## Finding Your First Project
+
+Finding the right first project matters more than making the perfect first contribution. A good project sets you up for learning, confidence, and long-term engagement.
+
+### Start From What You Already Use
+
+The best first projects are often already in your workflow.
+
+Think about:
+- Libraries you use regularly
+- Tools you rely on
+- Frameworks you enjoy
+- CLIs you run often
+
+Familiarity reduces cognitive load and speeds up understanding.
+
+### Signs of a Healthy Project
+
+<CardGroup cols={2}>
+  <Card title="Recent Activity" icon="activity">
+    Look for recent commits, active issue discussions, and ongoing development
+  </Card>
+  <Card title="Welcoming Tone" icon="smile">
+    Check that maintainers respond respectfully in issues and pull requests
+  </Card>
+  <Card title="Clear Documentation" icon="book">
+    Ensure the project has a good README and contribution guidelines
+  </Card>
+  <Card title="Defined Scope" icon="target">
+    Look for projects with clear purpose and boundaries
+  </Card>
+</CardGroup>
+
+These signals matter more than star count or popularity.
+
+### Beginner-Friendly Signals
+
+Look for:
+- `good first issue` or `help wanted` labels
+- Contribution guidelines (CONTRIBUTING.md)
+- Clear issue descriptions
+- Welcoming tone in discussions
+
+<Warning>
+Be cautious with projects that have no documentation, show hostile communication, have hundreds of unresolved issues, lack maintainer responses, or are overly complex infrastructure. Difficulty without guidance slows learning.
+</Warning>
+
+### Making Your Choice
+
+Create a shortlist of 2-3 projects. For each, ask:
+- Do I understand what it does?
+- Does it feel active?
+- Does the tone feel respectful?
+- Can I imagine contributing something small?
+
+Choose the one that feels least intimidating, bookmark it, and commit to following its activity.
+
+---
+
+## Understanding the Repository
+
+Before contributing, learn to navigate the repository with intent. You're not trying to understand everything—only enough to decide if it feels approachable.
+
+### Start With the README
+
+The README is the primary entry point. Read it to answer:
+- What does this project do?
+- Why does it exist?
+- Who is it for?
+- How is it used?
+- How do people contribute?
+
+### Understanding the File Tree
+
+Look for:
+- `src/` or equivalent (where the main code lives)
+- `docs/` (long-form documentation)
+- `tests/` or similar (testing strategy)
+- Configuration files
+- Root-level documentation files (CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md)
+
+You are mapping, not memorizing.
+
+### Exploring Issues and Commits
+
+<Tabs>
+  <Tab title="Issues">
+    Issues reveal how the project evolves. Look at:
+    - Open issues
+    - Recently closed issues
+    - How maintainers respond
+    - How discussions unfold
+    
+    This helps you understand what the project values.
+  </Tab>
+  <Tab title="Recent Commits">
+    Recent commits show:
+    - Activity level
+    - Areas under development
+    - Commit style and patterns
+    - Pace of change
+    
+    You don't need to read the diffs yet—just get a sense of the rhythm.
+  </Tab>
+</Tabs>
+
+---
+
+## Reading and Creating Issues
+
+### Understanding Issues
+
+Issues are conversations about problems, features, or improvements. Learn to read them by:
+- Reading the full discussion, not just the title
+- Understanding the problem being described
+- Noticing how maintainers respond
+- Identifying patterns in what gets accepted
+
+### Creating Your First Issue
+
+When you're ready to create an issue:
+
+<Steps>
+  <Step title="Search First">
+    Check if the issue already exists or has been discussed
+  </Step>
+  <Step title="Be Specific">
+    Clearly describe what you observed, what you expected, and how to reproduce
+  </Step>
+  <Step title="Provide Context">
+    Include version numbers, environment details, and relevant configuration
+  </Step>
+  <Step title="Follow Templates">
+    Use issue templates if the project provides them
+  </Step>
+</Steps>
+
+Well-written issues get attention and responses.
+
+---
+
+## Making Your First Contribution
+
+### Forking and Setting Up Locally
+
+<Steps>
+  <Step title="Fork the Repository">
+    Click the Fork button on GitHub to create your own copy
+  </Step>
+  <Step title="Clone Your Fork">
+    ```bash
+    git clone https://github.com/YOUR-USERNAME/PROJECT-NAME.git
+    cd PROJECT-NAME
+    ```
+  </Step>
+  <Step title="Install Dependencies">
+    Follow the setup instructions in the README or CONTRIBUTING.md
+  </Step>
+  <Step title="Create a Branch">
+    ```bash
+    git checkout -b fix/descriptive-branch-name
+    ```
+  </Step>
+</Steps>
+
+### Making Your First Code Change
+
+When making changes:
+
+<CardGroup cols={2}>
+  <Card title="Start Small" icon="seedling">
+    Choose a focused, well-defined issue for your first contribution
+  </Card>
+  <Card title="Follow Style" icon="paintbrush">
+    Match the existing code style and conventions in the project
+  </Card>
+  <Card title="Test Thoroughly" icon="check-circle">
+    Run existing tests and add new ones if appropriate
+  </Card>
+  <Card title="Commit Clearly" icon="git-commit">
+    Write clear commit messages that explain the "why" behind changes
+  </Card>
+</CardGroup>
+
+---
+
+## Creating a Pull Request
+
+A pull request is a proposal to change a project. It combines code, explanation, and communication in a single place.
+
+### Before Submitting
+
+<Checklist>
+  - [ ] Your changes are complete and focused
+  - [ ] All tests pass
+  - [ ] You've reviewed your own changes
+  - [ ] Code formatting is correct
+  - [ ] Commit messages are clear
+</Checklist>
+
+### Writing a Clear Pull Request
+
+**Title:** Be concise and descriptive
+- Good: "Fix crash when config file is missing"
+- Bad: "Fix bug" or "Update code"
+
+**Description:** Include:
+
+1. **Context:** What problem is being solved and why it matters
+2. **Solution:** What was changed and how it works
+3. **Testing:** How you verified the changes
+4. **Links:** Reference related issues
+
+<Tip>
+Follow pull request templates if the project provides them. Templates exist to help reviewers understand your changes quickly.
+</Tip>
+
+### Best Practices
+
+- Keep pull requests focused on one concern
+- Avoid unrelated changes
+- Keep diffs readable
+- Target the correct base branch
+- Be available to respond to feedback
+
+Large pull requests are harder to review and slower to merge.
+
+---
+
+## Responding to Code Reviews
+
+Code review is where most learning happens. It's a core part of open source collaboration that improves quality, shares knowledge, and aligns changes with project direction.
+
+### Understanding Feedback
+
+Review feedback typically includes:
+- Questions about approach or implementation
+- Suggestions for improvement
+- Requests for changes
+- Discussions about trade-offs
+
+Feedback is about the work, not about you personally.
+
+### How to Respond
+
+<CardGroup cols={2}>
+  <Card title="Respond Promptly" icon="clock">
+    Acknowledge feedback within a reasonable timeframe
+  </Card>
+  <Card title="Ask Questions" icon="message-circle">
+    If feedback is unclear, ask for clarification politely
+  </Card>
+  <Card title="Discuss Trade-offs" icon="balance-scale">
+    If you disagree, explain your reasoning respectfully
+  </Card>
+  <Card title="Implement Changes" icon="edit">
+    Make requested changes or explain why you chose differently
+  </Card>
+</CardGroup>
+
+### Making Changes After Review
+
+```bash
+# Make your changes
+git add .
+git commit -m "Address review feedback: improve error handling"
+git push origin your-branch-name
+```
+
+The pull request will update automatically.
+
+<Note>
+Reviewers are volunteers investing time to improve the project. Respectful, responsive communication builds long-term relationships.
+</Note>
+
+---
+
+## When a Pull Request Is Not Accepted
+
+Not every pull request gets merged. This is normal and not a failure.
+
+### Common Reasons for Rejection
+
+- The change doesn't align with project direction
+- The timing isn't right
+- A different approach is preferred
+- The scope is too large
+- Similar work is already in progress
+
+### How to Respond
+
+1. **Thank the reviewers** for their time
+2. **Ask for clarification** if the reason is unclear
+3. **Learn from the feedback** for future contributions
+4. **Don't take it personally**—it's about the work, not you
+
+<Tip>
+Rejection often provides valuable learning opportunities. Pay attention to the reasoning and apply it to future contributions.
+</Tip>
+
+---
+
+## Contributing Without Writing Code
+
+Valuable contributions extend far beyond code.
+
+### Non-Code Contributions
+
+<CardGroup cols={2}>
+  <Card title="Documentation" icon="file-text">
+    Improve README files, add examples, fix typos, or clarify instructions
+  </Card>
+  <Card title="Bug Reports" icon="bug">
+    Report issues with clear reproduction steps and context
+  </Card>
+  <Card title="Translations" icon="globe">
+    Translate documentation or user interfaces
+  </Card>
+  <Card title="Design" icon="palette">
+    Contribute graphics, logos, or UI/UX improvements
+  </Card>
+  <Card title="Testing" icon="check-square">
+    Test beta releases and provide feedback
+  </Card>
+  <Card title="Community Support" icon="life-buoy">
+    Help other users in discussions and forums
+  </Card>
+</CardGroup>
+
+Projects thrive when all contribution types are valued equally.
+
+---
+
+## Becoming a Regular Contributor
+
+Transitioning from one-time contributor to regular contributor happens through consistency and building trust.
+
+### Building Trust
+
+- Deliver on commitments
+- Communicate proactively
+- Respect maintainer capacity
+- Understand project priorities
+- Help other contributors
+
+### Growing Your Impact
+
+As you become more familiar with the project:
+- Take on larger issues
+- Review pull requests from others
+- Help triage issues
+- Improve documentation
+- Mentor new contributors
+
+### Understanding Maintainer Responsibilities
+
+If you're interested in becoming a maintainer, understand that maintainers:
+- Guide the project direction
+- Review and merge changes
+- Set standards and boundaries
+- Manage community health
+- Protect their own energy and time
+
+Maintaining is stewardship, not support work.
+
+---
+
+## Key Principles for Contributors
+
+<AccordionGroup>
+  <Accordion title="Start Small">
+    Your first contribution doesn't need to be impressive. It needs to be complete, clear, and aligned with the project.
+  </Accordion>
+  
+  <Accordion title="Read Before Acting">
+    Understand the project's contribution guidelines, code of conduct, and existing discussions before proposing changes.
+  </Accordion>
+  
+  <Accordion title="Communicate Clearly">
+    Clear communication in issues and pull requests saves time for everyone and increases the likelihood of your contribution being accepted.
+  </Accordion>
+  
+  <Accordion title="Respect Maintainer Time">
+    Maintainers are often volunteers. Be patient, respectful, and understanding of their capacity.
+  </Accordion>
+  
+  <Accordion title="Learn From Feedback">
+    Code review feedback is a gift. It helps you improve your skills and understand the project better.
+  </Accordion>
+  
+  <Accordion title="Be Persistent">
+    Open source contribution has a learning curve. Don't be discouraged by initial challenges.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Find a Project" icon="search">
+    Use the strategies in this guide to identify and commit to your first project
+  </Card>
+  <Card title="Make Your First Contribution" icon="git-pull-request">
+    Start with a small, well-defined issue and follow the steps outlined here
+  </Card>
+  <Card title="Learn Maintainer Perspective" icon="users" href="/learning/maintainer-guide">
+    Understand what maintainers look for in contributions
+  </Card>
+  <Card title="Explore Full Learning Track" icon="book" href="/learning/overview">
+    Dive deeper into specific topics in the complete Hands-On chapters
+  </Card>
+</CardGroup>
+
+Remember: finding the right first project matters more than making the perfect first contribution. Action beats endless searching. Choose a project, make your first contribution, and learn from the experience.

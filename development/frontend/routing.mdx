@@ -1,0 +1,558 @@
+---
+title: Routing & Navigation
+description: Next.js App Router structure, routes, and navigation patterns in OpenSource Together
+---
+
+## App Router Structure
+
+OpenSource Together uses **Next.js 15 App Router** with file-based routing. All routes are defined in the `src/app/` directory.
+
+### Route Organization
+
+```
+src/app/
+├── layout.tsx                 # Root layout
+├── page.tsx                   # Homepage (/)
+├── globals.css                # Global styles
+├── providers.tsx              # Client providers
+│
+├── api/                       # API routes
+│   ├── feature-request/
+│   └── projects/
+│       └── [projectId]/
+│           └── issues/
+│
+├── auth/                      # Authentication
+│   └── login/
+│       └── page.tsx          # /auth/login
+│
+├── onboarding/
+│   └── page.tsx              # /onboarding
+│
+├── dashboard/                 # Protected dashboard
+│   ├── layout.tsx            # Dashboard layout
+│   ├── my-projects/
+│   │   └── page.tsx         # /dashboard/my-projects
+│   └── settings/
+│       └── page.tsx         # /dashboard/settings
+│
+├── profile/
+│   ├── me/
+│   │   ├── page.tsx         # /profile/me
+│   │   └── edit/
+│   │       └── page.tsx     # /profile/me/edit
+│   └── [userId]/
+│       └── page.tsx         # /profile/:userId
+│
+├── projects/
+│   ├── create/               # Multi-step creation flow
+│   │   ├── layout.tsx       # Stepper layout
+│   │   ├── page.tsx         # /projects/create (step 1)
+│   │   ├── describe/
+│   │   ├── tech-categories/
+│   │   ├── success/
+│   │   └── [provider]/      # Git import flow
+│   │       ├── import/
+│   │       └── confirm/
+│   └── [projectId]/
+│       ├── page.tsx         # /projects/:projectId
+│       └── edit/
+│           └── page.tsx     # /projects/:projectId/edit
+│
+├── learn/                     # Learning platform
+│   ├── page.tsx              # /learn
+│   ├── chapters/
+│   │   └── page.tsx         # /learn/chapters
+│   └── [slug]/
+│       └── page.tsx         # /learn/:slug
+│
+├── privacy-policy/
+│   └── page.tsx              # /privacy-policy
+└── terms-and-conditions/
+    └── page.tsx              # /terms-and-conditions
+```
+
+## Route Layouts
+
+### Root Layout
+
+The root layout wraps all pages with global providers and UI elements:
+
+```tsx title="src/app/layout.tsx"
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import Header from "@/shared/components/layout/header";
+import Footer from "@/shared/components/layout/footer";
+import { Toaster } from "@/shared/components/ui/sonner";
+import { Providers } from "./providers";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const GeistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(FRONTEND_URL),
+  title: {
+    default: "OpenSource Together",
+    template: "%s | OpenSource Together",
+  },
+  description: "Platform that helps developers find the right open-source projects to learn, grow, and contribute",
+  // ... more metadata
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      suppressHydrationWarning
+      lang="en"
+      className={`${geistSans.variable} ${GeistMono.variable} antialiased`}
+    >
+      <body>
+        <Providers>
+          <Header />
+          {children}
+          <Footer />
+          <Toaster />
+        </Providers>
+      </body>
+    </html>
+  );
+}
+```
+
+### Dashboard Layout
+
+The dashboard has its own nested layout with sidebar navigation:
+
+```tsx title="src/app/dashboard/layout.tsx"
+import type { Metadata } from "next";
+import DashboardSidebar from "@/features/dashboard/components/layout/dashboard-sidebar.component";
+
+export const metadata: Metadata = {
+  title: {
+    template: "%s | Dashboard | OpenSource Together",
+    default: "Dashboard | OpenSource Together",
+  },
+  description: "Dashboard for OpenSource Together",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default function DashboardLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex h-[calc(100vh-80px)] flex-col">
+      <div className="flex flex-1 overflow-hidden">
+        <DashboardSidebar />
+        <main className="mx-7 flex flex-1 flex-col overflow-hidden lg:mx-36">
+          <div className="flex-1 overflow-y-auto">
+            <div className="mt-8">{children}</div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+```
+
+### Project Creation Layout
+
+The multi-step creation flow has its own layout:
+
+```tsx title="src/app/projects/create/layout.tsx"
+export default function ProjectCreateLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-screen bg-background">
+      <ProjectStepper />
+      <div className="container mx-auto py-8">
+        {children}
+      </div>
+    </div>
+  );
+}
+```
+
+## Dynamic Routes
+
+### User Profiles
+
+```tsx title="src/app/profile/[userId]/page.tsx"
+import type { Metadata } from "next";
+import ProfileView from "@/features/profile/views/profile.view";
+
+interface PageProps {
+  params: Promise<{ userId: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { userId } = await params;
+  
+  return {
+    title: `${userId}'s Profile`,
+    description: `View ${userId}'s profile on OpenSource Together`,
+  };
+}
+
+export default async function ProfilePage({ params }: PageProps) {
+  const { userId } = await params;
+  
+  return <ProfileView userId={userId} />;
+}
+```
+
+### Project Details
+
+```tsx title="src/app/projects/[projectId]/page.tsx"
+import type { Metadata } from "next";
+import ProjectDetailView from "@/features/projects/views/project-detail.view";
+
+interface PageProps {
+  params: Promise<{ projectId: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { projectId } = await params;
+  
+  // Fetch project data for metadata
+  const project = await getProjectDetails(projectId);
+  
+  return {
+    title: project.title,
+    description: project.description,
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      images: [project.logoUrl],
+    },
+  };
+}
+
+export default async function ProjectPage({ params }: PageProps) {
+  const { projectId } = await params;
+  
+  return <ProjectDetailView projectId={projectId} />;
+}
+```
+
+## Navigation Patterns
+
+### Link Component
+
+Use Next.js `Link` for client-side navigation:
+
+```tsx
+import Link from "next/link";
+
+// Basic link
+<Link href="/projects">View Projects</Link>
+
+// Link with Button component (polymorphic)
+<Button asChild>
+  <Link href="/projects/create">Create Project</Link>
+</Button>
+
+// Dynamic link
+<Link href={`/projects/${project.id}`}>
+  {project.title}
+</Link>
+```
+
+### Programmatic Navigation
+
+Use `useRouter` for programmatic navigation:
+
+```tsx
+import { useRouter } from "next/navigation";
+
+export function useCreateProject() {
+  const router = useRouter();
+  
+  const mutation = useMutation({
+    mutationFn: createProject,
+    onSuccess: (project) => {
+      router.push(`/projects/create/success?projectId=${project.id}`);
+    },
+  });
+  
+  return mutation;
+}
+```
+
+### Pathname Detection
+
+Use `usePathname` to highlight active routes:
+
+```tsx
+import { usePathname } from "next/navigation";
+
+export default function Header() {
+  const pathname = usePathname();
+  
+  return (
+    <nav>
+      <Link href="/dashboard/my-projects">
+        <Button
+          variant="ghost"
+          className={pathname.startsWith("/dashboard") ? "bg-accent" : ""}
+        >
+          Dashboard
+        </Button>
+      </Link>
+      <Link href="/learn">
+        <Button
+          variant="ghost"
+          className={pathname.startsWith("/learn") ? "bg-accent" : ""}
+        >
+          Learn
+        </Button>
+      </Link>
+    </nav>
+  );
+}
+```
+
+## URL State Management
+
+### Tab Navigation with URL State
+
+The project uses a custom hook to sync tabs with URL search params:
+
+```tsx title="src/shared/hooks/use-tab-navigation.hook.ts"
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState, useEffect } from "react";
+
+export function useTabNavigation(defaultTab: string) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [tab, setTab] = useState(defaultTab);
+
+  useEffect(() => {
+    const tabParam = searchParams.get("tab");
+    if (tabParam) {
+      setTab(tabParam);
+    }
+  }, [searchParams]);
+
+  const handleTabChange = (newTab: string) => {
+    setTab(newTab);
+    const params = new URLSearchParams(searchParams);
+    params.set("tab", newTab);
+    router.push(`?${params.toString()}`);
+  };
+
+  return { tab, handleTabChange };
+}
+```
+
+**Usage:**
+
+```tsx
+import { useTabNavigation } from "@/shared/hooks/use-tab-navigation.hook";
+
+export default function ProjectDetailView() {
+  const { tab, handleTabChange } = useTabNavigation("overview");
+  
+  return (
+    <Tabs value={tab} onValueChange={handleTabChange}>
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="contributing">Contributing</TabsTrigger>
+        <TabsTrigger value="open-issues">Open Issues</TabsTrigger>
+      </TabsList>
+      
+      <TabsContent value="overview">{/* ... */}</TabsContent>
+      <TabsContent value="contributing">{/* ... */}</TabsContent>
+      <TabsContent value="open-issues">{/* ... */}</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+## API Routes
+
+The app includes API routes for server-side operations:
+
+```
+src/app/api/
+├── feature-request/
+│   └── route.ts           # POST /api/feature-request
+└── projects/
+    └── [projectId]/
+        └── issues/
+            ├── route.ts   # GET /api/projects/:projectId/issues
+            └── [issueNumber]/
+                └── route.ts  # GET /api/projects/:projectId/issues/:issueNumber
+```
+
+### Example API Route
+
+```tsx title="src/app/api/projects/[projectId]/issues/route.ts"
+import { NextRequest, NextResponse } from "next/server";
+import { getProjectIssues } from "@/features/projects/services/project.service";
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ projectId: string }> }
+) {
+  try {
+    const { projectId } = await params;
+    const searchParams = request.nextUrl.searchParams;
+    const page = searchParams.get("page") || "1";
+    
+    const issues = await getProjectIssues(projectId, { page: Number(page) });
+    
+    return NextResponse.json(issues);
+  } catch (error) {
+    return NextResponse.json(
+      { error: "Failed to fetch issues" },
+      { status: 500 }
+    );
+  }
+}
+```
+
+## Route Protection
+
+### Conditional Rendering
+
+The `useAuth` hook automatically redirects unauthenticated users:
+
+```tsx title="src/features/auth/hooks/use-auth.hook.ts"
+useEffect(() => {
+  if (isLoading || !currentUser) return;
+
+  const isOnboardingCompleted =
+    !!currentUser.jobTitle ||
+    (currentUser.userTechStacks?.length ?? 0) > 0 ||
+    (currentUser.userCategories?.length ?? 0) > 0;
+
+  const isOnboarding = pathname?.startsWith("/onboarding");
+  const isAuth = pathname?.startsWith("/auth");
+
+  if (!isOnboardingCompleted && !isOnboarding && !isAuth) {
+    router.push("/onboarding");
+  }
+}, [currentUser, isLoading, pathname, router]);
+```
+
+### Metadata Robots
+
+Protected routes set `robots` metadata to prevent indexing:
+
+```tsx
+export const metadata: Metadata = {
+  title: "Dashboard",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+```
+
+## Breadcrumb Navigation
+
+The app includes automatic breadcrumb generation:
+
+```tsx title="src/shared/components/layout/header-breadcrumb.component.tsx"
+import { usePathname } from "next/navigation";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from "@/shared/components/ui/breadcrumb";
+
+export default function HeaderBreadcrumb() {
+  const pathname = usePathname();
+  const segments = pathname.split("/").filter(Boolean);
+  
+  return (
+    <Breadcrumb>
+      <BreadcrumbItem>
+        <BreadcrumbLink href="/">Home</BreadcrumbLink>
+      </BreadcrumbItem>
+      {segments.map((segment, index) => {
+        const href = `/${segments.slice(0, index + 1).join("/")}`;
+        const isLast = index === segments.length - 1;
+        
+        return (
+          <BreadcrumbItem key={href}>
+            <BreadcrumbLink href={href} isCurrentPage={isLast}>
+              {formatSegment(segment)}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+        );
+      })}
+    </Breadcrumb>
+  );
+}
+```
+
+## SEO & Metadata
+
+### Dynamic Metadata
+
+Each route can define metadata:
+
+```tsx
+export const metadata: Metadata = {
+  title: "Create Project",
+  description: "Create a new open source project",
+  robots: { index: false, follow: false },
+};
+```
+
+### Generate Metadata Function
+
+For dynamic routes, use `generateMetadata`:
+
+```tsx
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { projectId } = await params;
+  const project = await getProjectDetails(projectId);
+  
+  return {
+    title: project.title,
+    description: project.description,
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      images: [{
+        url: project.logoUrl,
+        width: 1200,
+        height: 630,
+      }],
+    },
+  };
+}
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Frontend Overview" icon="react" href="/development/frontend/overview">
+    Learn about the frontend tech stack
+  </Card>
+  <Card title="Features" icon="puzzle-piece" href="/development/frontend/features">
+    Explore feature modules and hooks
+  </Card>
+  <Card title="Backend API" icon="server" href="/development/backend/overview">
+    See how routes connect to the API
+  </Card>
+  <Card title="Deployment" icon="rocket" href="/deployment/overview">
+    Learn about deployment strategies
+  </Card>
+</CardGroup>

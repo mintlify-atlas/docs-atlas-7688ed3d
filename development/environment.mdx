@@ -1,0 +1,134 @@
+---
+title: Environment Variables
+description: Configure environment variables for OpenSource Together development
+---
+
+OpenSource Together uses environment variables to configure connections to external services and APIs. This guide explains all available environment variables and their purposes.
+
+## Setup
+
+Create a `.env` file in the root of your project by copying the example file:
+
+```bash
+cp .env.example .env
+```
+
+Then configure the variables according to your development setup.
+
+## Environment Variables
+
+### API Configuration
+
+#### NEXT_PUBLIC_API_URL
+
+- **Type:** String (URL)
+- **Default:** `http://localhost:4000`
+- **Description:** The public API endpoint URL used by the client-side application. This is the backend API that the frontend communicates with.
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
+
+<Note>
+Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser and can be accessed in client-side code.
+</Note>
+
+#### INTERNAL_SERVER_API_URL
+
+- **Type:** String (URL)
+- **Default:** `http://localhost:4000`
+- **Description:** The internal API endpoint URL used by server-side code. In Docker environments, this should be set to the internal service name (e.g., `http://ost-backend-1:4000`).
+
+```bash
+INTERNAL_SERVER_API_URL=http://localhost:4000
+```
+
+<Tip>
+For local development, use `http://localhost:4000`. For Docker Compose setups, use the service name like `http://ost-backend-1:4000`.
+</Tip>
+
+### Frontend Configuration
+
+#### NEXT_PUBLIC_FRONTEND_URL
+
+- **Type:** String (URL)
+- **Default:** `http://localhost:3000`
+- **Description:** The URL where the frontend application is hosted. Used for generating absolute URLs, redirects, and OAuth callbacks.
+
+```bash
+NEXT_PUBLIC_FRONTEND_URL=http://localhost:3000
+```
+
+### Asset Storage
+
+#### NEXT_PUBLIC_METADATA_ASSETS_S3_BUCKET
+
+- **Type:** String (URL)
+- **Required:** No
+- **Description:** The S3 bucket URL for storing and serving project metadata assets like images, logos, and other media files.
+
+```bash
+NEXT_PUBLIC_METADATA_ASSETS_S3_BUCKET=
+```
+
+<Note>
+Leave this empty for local development unless you're testing asset uploads.
+</Note>
+
+### Webhooks and Integrations
+
+#### DISCORD_WEBHOOK_URL
+
+- **Type:** String (URL)
+- **Required:** No
+- **Description:** Discord webhook URL for sending notifications and alerts (e.g., feature requests, error reports) to a Discord channel.
+
+```bash
+DISCORD_WEBHOOK_URL=
+```
+
+## Environment-Specific Configuration
+
+### Local Development
+
+For local development, use these defaults:
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:4000
+INTERNAL_SERVER_API_URL=http://localhost:4000
+NEXT_PUBLIC_FRONTEND_URL=http://localhost:3000
+NEXT_PUBLIC_METADATA_ASSETS_S3_BUCKET=
+DISCORD_WEBHOOK_URL=
+```
+
+### Docker Compose
+
+When running with Docker Compose, update the internal API URL:
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:4000
+INTERNAL_SERVER_API_URL=http://ost-backend-1:4000
+NEXT_PUBLIC_FRONTEND_URL=http://localhost:3000
+```
+
+### Production
+
+For production deployments, use your actual domain names and service URLs:
+
+```bash
+NEXT_PUBLIC_API_URL=https://api.opensource-together.com
+INTERNAL_SERVER_API_URL=https://api.opensource-together.com
+NEXT_PUBLIC_FRONTEND_URL=https://opensource-together.com
+NEXT_PUBLIC_METADATA_ASSETS_S3_BUCKET=https://s3.opensource-together.com
+```
+
+## Best Practices
+
+<Warning>
+Never commit your `.env` file to version control. The `.env.example` file is tracked in git as a template, but `.env` is listed in `.gitignore`.
+</Warning>
+
+- Use `NEXT_PUBLIC_` prefix only for variables that need to be accessible in the browser
+- Keep sensitive credentials out of `NEXT_PUBLIC_` variables
+- Document any new environment variables you add in both `.env.example` and this guide
+- Use different values for development, staging, and production environments

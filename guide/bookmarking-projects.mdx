@@ -1,0 +1,179 @@
+---
+title: Bookmarking Projects
+description: Learn how to bookmark and save open-source projects on OpenSource Together for quick access and future reference.
+---
+
+## Overview
+
+Bookmarking lets you save interesting projects for later. Your bookmarked projects are stored in your profile and can be accessed anytime from your saved projects page.
+
+<Info>
+  Bookmarking requires authentication. Sign in with GitHub or GitLab to start saving projects.
+</Info>
+
+## How to Bookmark a Project
+
+Bookmark any project in just one click:
+
+<Steps>
+  <Step title="Find a Project">
+    Browse the project catalog or search for specific projects you want to save.
+  </Step>
+  
+  <Step title="Click the Bookmark Button">
+    On the project card or project detail page, click the bookmark icon (outlined bookmark symbol).
+  </Step>
+  
+  <Step title="Confirm Bookmark">
+    The bookmark icon fills in with color, indicating the project is saved.
+  </Step>
+</Steps>
+
+<Tip>
+  You can bookmark projects from:
+  - The project discovery page (homepage)
+  - Individual project detail pages
+  - Search results
+</Tip>
+
+## Bookmark Icon States
+
+The bookmark button displays different states:
+
+- **Outlined Bookmark** - Project is not bookmarked
+- **Filled Bookmark (Primary Color)** - Project is bookmarked
+- **Loading State** - Bookmark action in progress
+
+## Removing Bookmarks
+
+To unbookmark a project:
+
+<Steps>
+  <Step title="Navigate to Project">
+    Go to the project detail page or find it in your saved projects list.
+  </Step>
+  
+  <Step title="Click Bookmark Icon">
+    Click the filled bookmark icon to remove the bookmark.
+  </Step>
+  
+  <Step title="Confirm Removal">
+    The icon changes back to an outlined state, confirming the bookmark was removed.
+  </Step>
+</Steps>
+
+## Viewing Saved Projects
+
+Access all your bookmarked projects from your profile:
+
+1. Navigate to your profile page
+2. Click on the "Saved Projects" tab
+3. Browse your bookmarked projects with pagination
+
+### Saved Projects List Features
+
+<CardGroup cols={2}>
+  <Card title="Full Project Cards" icon="rectangle-list">
+    Each saved project displays complete information including logo, description, and tech stack.
+  </Card>
+  
+  <Card title="Live Statistics" icon="chart-line">
+    Repository stats (stars, forks, open issues) are fetched in real-time.
+  </Card>
+  
+  <Card title="Pagination" icon="table-list">
+    Navigate through your saved projects with 6 projects per page by default.
+  </Card>
+  
+  <Card title="Quick Access" icon="arrow-up-right-from-square">
+    Click any project card to view its full details.
+  </Card>
+</CardGroup>
+
+## Authentication Requirement
+
+If you try to bookmark a project while not signed in:
+
+1. You'll be redirected to the login page (`/auth/login`)
+2. After signing in, return to the project page
+3. Bookmark the project using the bookmark button
+
+<Note>
+  Your bookmark state persists across sessions. Bookmarked projects remain saved even after logging out and logging back in.
+</Note>
+
+## Empty State
+
+If you haven't bookmarked any projects yet, you'll see:
+
+- "No saved projects" message
+- Suggestion to "Bookmark projects to keep them handy here"
+- Bookmark icon illustration
+
+## Bookmark Limits
+
+There are no limits on the number of projects you can bookmark. Save as many projects as you like.
+
+## Use Cases for Bookmarking
+
+Bookmark projects to:
+
+<CardGroup cols={2}>
+  <Card title="Save for Later" icon="clock">
+    Mark interesting projects to explore when you have more time.
+  </Card>
+  
+  <Card title="Track Contributions" icon="code-pull-request">
+    Keep track of projects where you want to contribute.
+  </Card>
+  
+  <Card title="Learning Resources" icon="graduation-cap">
+    Save projects for learning specific technologies or patterns.
+  </Card>
+  
+  <Card title="Build Collections" icon="folder-tree">
+    Organize projects by theme, technology, or interest area.
+  </Card>
+</CardGroup>
+
+## Bookmark Synchronization
+
+Bookmarks are stored server-side and synchronized across:
+
+- All your devices
+- Different browsers
+- Mobile and desktop platforms
+
+## Accessibility
+
+The bookmark button includes:
+
+- ARIA labels for screen readers
+- "Add bookmark" label when unbookmarked
+- "Remove bookmark" label when bookmarked
+- Keyboard navigation support
+
+## Technical Details
+
+Bookmark actions:
+
+- Execute instantly with optimistic updates
+- Show loading state during API calls
+- Revert on error with user notification
+- Update across all UI instances
+
+<Warning>
+  If a bookmarked project is deleted by its owner, it will be automatically removed from your saved projects list.
+</Warning>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Discovering Projects" icon="magnifying-glass" href="/guide/discovering-projects">
+    Find more projects to bookmark
+  </Card>
+  
+  <Card title="Authentication" icon="lock" href="/guide/authentication">
+    Learn about signing in with GitHub/GitLab
+  </Card>
+</CardGroup>

@@ -1,0 +1,221 @@
+---
+title: Architecture
+description: Understanding the OpenSource Together codebase structure and design patterns
+---
+
+OpenSource Together is built with Next.js 15 and follows a feature-based architecture pattern. This guide explains the project structure and key architectural decisions.
+
+## Technology Stack
+
+The project uses modern web technologies:
+
+- **Next.js 15** with App Router
+- **React 19** for UI components
+- **TypeScript** for type safety
+- **TanStack Query** for server state management
+- **Better Auth** for authentication
+- **Tailwind CSS** for styling
+- **pnpm** as the package manager
+
+## Project Structure
+
+The codebase follows a feature-based architecture with clear separation of concerns:
+
+```
+opensource-together/
+├── src/
+│   ├── app/                 # Next.js App Router pages and API routes
+│   ├── features/            # Feature-based modules
+│   ├── shared/              # Shared utilities and components
+│   └── config/              # Application configuration
+├── content/                 # Content management (learn, tutorials)
+├── public/                  # Static assets
+└── scripts/                 # Build and utility scripts
+```
+
+## Core Directories
+
+### `src/app/`
+
+The App Router directory contains all pages, layouts, and API routes:
+
+```
+app/
+├── api/                     # API route handlers
+│   ├── feature-request/     # Feature request endpoints
+│   └── projects/            # Project-related endpoints
+├── auth/                    # Authentication pages
+│   └── login/
+├── dashboard/               # User dashboard
+│   ├── my-projects/
+│   └── settings/
+├── learn/                   # Learning resources
+├── onboarding/              # User onboarding flow
+├── profile/                 # User profiles
+│   ├── me/
+│   └── [userId]/
+├── projects/                # Project pages
+│   ├── create/              # Project creation flow
+│   └── [projectId]/         # Dynamic project pages
+├── privacy-policy/
+└── terms-and-conditions/
+```
+
+### `src/features/`
+
+Feature modules encapsulate related functionality with a consistent structure:
+
+```
+features/
+├── auth/                    # Authentication feature
+│   ├── components/          # Auth-specific components
+│   ├── hooks/               # Auth-related hooks
+│   ├── services/            # API services
+│   ├── validations/         # Form validation schemas
+│   └── views/               # Page-level views
+├── dashboard/               # Dashboard feature
+│   ├── components/
+│   ├── hooks/
+│   ├── services/
+│   └── views/
+├── profile/                 # User profile feature
+└── projects/                # Project management feature
+```
+
+Each feature follows a consistent internal structure:
+
+- **components/** - Feature-specific React components
+- **hooks/** - Custom React hooks for the feature
+- **services/** - API calls and data fetching logic
+- **validations/** - Zod schemas for form validation
+- **views/** - Top-level view components used in pages
+
+### `src/shared/`
+
+Shared utilities and resources used across features:
+
+```
+shared/
+├── components/              # Reusable UI components
+├── hooks/                   # Shared React hooks
+├── lib/                     # Utility libraries and helpers
+├── services/                # Shared API services
+├── types/                   # TypeScript type definitions
+└── validations/             # Shared validation schemas
+```
+
+### `content/`
+
+Content management for educational resources:
+
+```
+content/
+├── hands-on/                # Hands-on tutorials
+└── learn/                   # Learning materials
+```
+
+## Design Patterns
+
+### Feature-Based Architecture
+
+The codebase is organized by features rather than technical layers. Each feature module contains all the code related to that feature, making it easier to understand and maintain.
+
+**Benefits:**
+- Better code organization and discoverability
+- Easier to reason about feature boundaries
+- Improved scalability as features grow
+- Clear separation of concerns
+
+### Server and Client Components
+
+Next.js 15 App Router uses React Server Components by default. The codebase follows these conventions:
+
+- Server Components for data fetching and initial rendering
+- Client Components (with `'use client'` directive) for interactivity
+- Shared components in `src/shared/components/`
+
+### Data Fetching with TanStack Query
+
+Server state is managed using TanStack Query (React Query):
+
+```typescript
+// Example from src/shared/lib/query-client.ts
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // 5 minutes
+      gcTime: 1000 * 60 * 30,   // 30 minutes
+      retry: 2,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+```
+
+**Key patterns:**
+- Query hooks in `features/*/hooks/`
+- API services in `features/*/services/`
+- Singleton query client with server/client handling
+
+### Form Validation
+
+Forms use React Hook Form with Zod for type-safe validation:
+
+- Validation schemas in `features/*/validations/`
+- `@hookform/resolvers` for Zod integration
+- Reusable form components in `shared/components/`
+
+## Path Aliases
+
+The project uses TypeScript path aliases for cleaner imports:
+
+```json
+{
+  "paths": {
+    "@/*": ["./src/*"]
+  }
+}
+```
+
+**Usage:**
+```typescript
+import { Button } from '@/shared/components/ui/button'
+import { useAuth } from '@/features/auth/hooks/use-auth'
+```
+
+## Configuration Files
+
+### Next.js Configuration
+
+`next.config.ts` configures Next.js behavior:
+
+- React strict mode enabled
+- Standalone output for containerization
+- Image optimization with remote patterns
+- Remote image domains whitelisted
+
+### TypeScript Configuration
+
+`tsconfig.json` enforces strict typing:
+
+- Strict mode enabled
+- Path aliases configured
+- ES2017 target for modern JavaScript
+- Next.js plugin integration
+
+## Build Output
+
+The project supports multiple deployment targets:
+
+- **Standalone build** - `next build` creates a self-contained output
+- **Cloudflare Workers** - `pnpm worker:build` for edge deployment
+- **Docker** - Dockerfile for containerized deployments
+
+## Next Steps
+
+Now that you understand the architecture:
+
+- Explore the [feature modules](/development/frontend/features) in detail
+- Learn about [API integration](/development/backend/api-overview)
+- Review [component patterns](/development/frontend/components)
+- Set up your [development environment](/development/environment)

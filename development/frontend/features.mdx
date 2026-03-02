@@ -1,0 +1,678 @@
+---
+title: Feature Modules
+description: Feature-based architecture and module structure in OpenSource Together
+---
+
+## Feature-Based Architecture
+
+OpenSource Together uses a feature-based architecture where each major domain has its own self-contained module:
+
+```
+src/features/
+├── auth/           # Authentication and onboarding
+├── dashboard/      # User dashboard
+├── profile/        # User profiles
+└── projects/       # Project management
+```
+
+Each feature module is structured consistently:
+
+```
+feature/
+├── components/     # Feature-specific components
+├── hooks/          # Custom React hooks
+├── services/       # API service functions
+├── validations/    # Zod schemas for validation
+├── views/          # Page-level view components
+├── types/          # TypeScript types (optional)
+├── stores/         # Zustand stores (optional)
+└── forms/          # Form components (optional)
+```
+
+## Auth Feature
+
+Handles authentication, session management, and user onboarding.
+
+### Structure
+
+```
+src/features/auth/
+├── components/
+│   ├── auth-illustration.component.tsx
+│   ├── github-button.component.tsx
+│   ├── gitlab-button.component.tsx
+│   ├── login-form.component.tsx
+│   └── onboarding-form.component.tsx
+├── hooks/
+│   ├── use-auth.hook.ts
+│   └── use-onboarding.hook.ts
+├── services/
+│   └── auth.service.ts
+├── validations/
+│   └── onboarding.schema.ts
+└── views/
+    ├── login.view.tsx
+    └── onboarding.view.tsx
+```
+
+### Key Hook: useAuth
+
+The `useAuth` hook is the primary interface for authentication throughout the app.
+
+```tsx title="src/features/auth/hooks/use-auth.hook.ts"
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter, usePathname } from "next/navigation";
+import { useToastMutation } from "@/shared/hooks/use-toast-mutation";
+
+export default function useAuth() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const queryClient = useQueryClient();
+
+  // Fetch current user
+  const {
+    data: currentUser,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["user", "me"],
+    queryFn: getCurrentUser,
+    retry: 0,
+  });
+
+  // Redirect to onboarding if incomplete
+  useEffect(() => {
+    if (isLoading || !currentUser) return;
+
+    const isOnboardingCompleted =
+      !!currentUser.jobTitle ||
+      (currentUser.userTechStacks?.length ?? 0) > 0 ||
+      (currentUser.userCategories?.length ?? 0) > 0;
+
+    const isOnboarding = pathname?.startsWith("/onboarding");
+    const isAuth = pathname?.startsWith("/auth");
+
+    if (!isOnboardingCompleted && !isOnboarding && !isAuth) {
+      router.push("/onboarding");
+    }
+  }, [currentUser, isLoading, pathname, router]);
+
+  // Logout mutation
+  const logoutMutation = useToastMutation({
+    mutationFn: logout,
+    loadingMessage: "Logging out...",
+    successMessage: "Logged out successfully!",
+    errorMessage: "An error occurred while logging out",
+    options: {
+      onSuccess: () => {
+        queryClient.setQueryData(["user", "me"], null);
+        router.push("/");
+      },
+    },
+  });
+
+  return {
+    currentUser,
+    isAuthenticated: !!currentUser,
+    isLoading,
+    isError,
+    logout: logoutMutation.mutate,
+    isLoggingOut: logoutMutation.isPending,
+  };
+}
+```
+
+### Usage
+
+```tsx
+import useAuth from "@/features/auth/hooks/use-auth.hook";
+
+export default function Header() {
+  const { isAuthenticated, currentUser, logout } = useAuth();
+
+  return (
+    <header>
+      {isAuthenticated ? (
+        <UserDropdown user={currentUser} onLogout={logout} />
+      ) : (
+        <Button href="/auth/login">Sign In</Button>
+      )}
+    </header>
+  );
+}
+```
+
+## Dashboard Feature
+
+Provides user dashboard functionality with project management and settings.
+
+### Structure
+
+```
+src/features/dashboard/
+├── components/
+│   ├── layout/
+│   │   ├── dashboard-heading.component.tsx
+│   │   └── dashboard-sidebar.component.tsx
+│   ├── my-projects/
+│   │   ├── my-projects-list.component.tsx
+│   │   ├── my-projects-row.component.tsx
+│   │   └── project-table-actions.component.tsx
+│   ├── settings/
+│   │   └── settings-content.component.tsx
+│   └── skeletons/
+│       ├── my-projects-skeleton.component.tsx
+│       └── settings-skeletons.component.tsx
+├── hooks/
+│   └── use-my-projects.hook.ts
+├── services/
+│   └── my-projects.service.ts
+└── views/
+    ├── projects/
+    │   └── my-projects.view.tsx
+    └── settings/
+        └── settings.view.tsx
+```
+
+### Key Components
+
+#### Dashboard Sidebar
+
+Provides navigation within the dashboard:
+
+```tsx
+import { Button } from "@/shared/components/ui/button";
+import { usePathname } from "next/navigation";
+
+export default function DashboardSidebar() {
+  const pathname = usePathname();
+  
+  return (
+    <aside className="w-64 border-r">
+      <nav>
+        <Button
+          variant="ghost"
+          className={pathname === "/dashboard/my-projects" ? "bg-accent" : ""}
+          href="/dashboard/my-projects"
+        >
+          My Projects
+        </Button>
+        <Button
+          variant="ghost"
+          className={pathname === "/dashboard/settings" ? "bg-accent" : ""}
+          href="/dashboard/settings"
+        >
+          Settings
+        </Button>
+      </nav>
+    </aside>
+  );
+}
+```
+
+## Profile Feature
+
+Handles user profiles, experiences, and pinned projects.
+
+### Structure
+
+```
+src/features/profile/
+├── components/
+│   ├── github-graph.component.tsx
+│   ├── pinned-project-card.component.tsx
+│   ├── pinned-projects.component.tsx
+│   ├── profile-experiences.component.tsx
+│   ├── profile-hero.component.tsx
+│   ├── profile-projects-list.tsx
+│   ├── profile-pull-request-card.tsx
+│   └── skeletons/
+├── forms/
+│   ├── experience-form.component.tsx
+│   └── profile-form.component.tsx
+├── hooks/
+│   ├── use-experiences.hook.ts
+│   ├── use-profile.hook.ts
+│   └── use-user-projects.hook.ts
+├── services/
+│   ├── experiences.service.ts
+│   └── profile.service.ts
+├── types/
+│   └── experience.type.ts
+├── validations/
+│   ├── experience.schema.ts
+│   └── profile.schema.ts
+└── views/
+    ├── profile-edit.view.tsx
+    └── profile.view.tsx
+```
+
+### Key Features
+
+- View public user profiles
+- Edit your own profile
+- Manage work experiences
+- Pin favorite projects
+- Display GitHub contribution graph
+- Show pull request contributions
+
+## Projects Feature
+
+The largest feature module, handling all project-related functionality.
+
+### Structure
+
+```
+src/features/projects/
+├── components/
+│   ├── issues/                 # Issue components
+│   ├── skeletons/              # Loading states
+│   ├── stepper/                # Multi-step form components
+│   ├── contributing.component.tsx
+│   ├── contributors-list.component.tsx
+│   ├── project-hero.component.tsx
+│   ├── project-side-bar.component.tsx
+│   ├── project-readme.component.tsx
+│   └── search-command.component.tsx
+├── forms/
+│   └── stepper/
+│       ├── common/             # Common creation flow
+│       └── git/                # Git import flow
+├── hooks/
+│   ├── use-decoded-files.hook.ts
+│   ├── use-open-issue-detail.ts
+│   ├── use-project-create-navigation.hook.ts
+│   └── use-projects.hook.ts
+├── services/
+│   └── project.service.ts
+├── stores/
+│   └── project-stepper.store.ts
+├── types/
+│   └── project.type.ts
+├── validations/
+│   ├── project.schema.ts
+│   └── publish-toggle.validation.ts
+└── views/
+    ├── project-detail.view.tsx
+    ├── project-edit.view.tsx
+    └── stepper-views/
+        ├── common/
+        └── git/
+```
+
+### Key Hooks
+
+#### useProjects
+
+Provides comprehensive project data fetching and mutations:
+
+```tsx title="src/features/projects/hooks/use-projects.hook.ts"
+import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import { useToastMutation } from "@/shared/hooks/use-toast-mutation";
+
+/**
+ * Get projects in infinite scroll mode
+ */
+export function useInfiniteProjects(
+  params: Omit<ProjectQueryParams, "page"> = {},
+  options?: { enabled?: boolean; maxTotalItems?: number }
+) {
+  const per_page = params.per_page ?? 20;
+  const queryParams = { ...params, per_page };
+
+  return useInfiniteQuery<PaginatedProjectsResponse>({
+    queryKey: ["projects-infinite", queryParams],
+    queryFn: async ({ pageParam }) =>
+      getProjects({
+        ...queryParams,
+        page: typeof pageParam === "number" ? pageParam : 1,
+      }),
+    initialPageParam: 1,
+    enabled: options?.enabled ?? true,
+    getNextPageParam: (lastPage) => {
+      const { pagination } = lastPage;
+      if (!pagination) return undefined;
+      return pagination.currentPage < pagination.lastPage
+        ? pagination.currentPage + 1
+        : undefined;
+    },
+  });
+}
+
+/**
+ * Fetch a single project by ID
+ */
+export function useProject(projectId: string) {
+  return useQuery<Project>({
+    queryKey: ["project", projectId],
+    queryFn: () => getProjectDetails(projectId),
+    enabled: !!projectId,
+  });
+}
+
+/**
+ * Create a new project
+ */
+export function useCreateProject() {
+  const router = useRouter();
+  const queryClient = getQueryClient();
+
+  const mutation = useToastMutation({
+    mutationFn: (data: ProjectSchema) => createProject(data),
+    loadingMessage: "Creating project in progress...",
+    successMessage: "Project created successfully",
+    errorMessage: "Error while creating project",
+    options: {
+      onSuccess: (project) => {
+        queryClient.invalidateQueries({ queryKey: ["projects-infinite"] });
+        router.push(`/projects/create/success?projectId=${project.id}`);
+      },
+    },
+  });
+
+  return {
+    createProjectAsync: mutation.mutateAsync,
+    isCreating: mutation.isPending,
+    isCreateError: mutation.isError,
+  };
+}
+
+/**
+ * Update an existing project
+ */
+export function useUpdateProject() {
+  const mutation = useToastMutation({
+    mutationFn: ({ id, updateData }) => updateProject(id, updateData),
+    loadingMessage: "Updating project in progress...",
+    successMessage: "Project updated successfully",
+    errorMessage: "Error while updating project",
+  });
+
+  return {
+    updateProject: mutation.mutate,
+    isUpdating: mutation.isPending,
+  };
+}
+
+/**
+ * Delete a project
+ */
+export function useDeleteProject() {
+  const router = useRouter();
+  
+  const mutation = useToastMutation({
+    mutationFn: (projectId: string) => deleteProject(projectId),
+    loadingMessage: "Deleting project in progress...",
+    successMessage: "Project deleted successfully",
+    errorMessage: "Error while deleting project",
+    options: {
+      onSuccess: () => router.push("/dashboard/my-projects"),
+    },
+  });
+
+  return {
+    deleteProject: mutation.mutate,
+    isDeleting: mutation.isPending,
+  };
+}
+
+/**
+ * Toggle project bookmark
+ */
+export function useProjectBookmark({
+  projectId,
+  initialIsBookmarked = false,
+}: UseProjectBookmarkOptions) {
+  const [isBookmarked, setIsBookmarked] = useState(initialIsBookmarked);
+
+  const toggleBookmark = useCallback(() => {
+    if (isBookmarked) {
+      removeBookmarkMutate(projectId);
+    } else {
+      addBookmarkMutate(projectId);
+    }
+  }, [isBookmarked, projectId]);
+
+  return {
+    toggleBookmark,
+    isBookmarked,
+    isBookmarking,
+  };
+}
+```
+
+### Usage Examples
+
+<Tabs>
+  <Tab title="Fetch Projects">
+    ```tsx
+    import { useInfiniteProjects } from "@/features/projects/hooks/use-projects.hook";
+    import { useInView } from "react-intersection-observer";
+
+    export default function ProjectList() {
+      const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = 
+        useInfiniteProjects({
+          per_page: 20,
+          techStack: ["react", "typescript"],
+        });
+      
+      const { ref } = useInView({
+        onChange: (inView) => {
+          if (inView && hasNextPage && !isFetchingNextPage) {
+            fetchNextPage();
+          }
+        },
+      });
+
+      return (
+        <div>
+          {data?.pages.map((page) =>
+            page.data.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))
+          )}
+          <div ref={ref}>{isFetchingNextPage && "Loading more..."}</div>
+        </div>
+      );
+    }
+    ```
+  </Tab>
+  
+  <Tab title="Create Project">
+    ```tsx
+    import { useCreateProject } from "@/features/projects/hooks/use-projects.hook";
+    import { useForm } from "react-hook-form";
+    import { zodResolver } from "@hookform/resolvers/zod";
+
+    export default function CreateProjectForm() {
+      const { createProjectAsync, isCreating } = useCreateProject();
+      
+      const form = useForm({
+        resolver: zodResolver(projectSchema),
+      });
+
+      const onSubmit = async (data: ProjectSchema) => {
+        await createProjectAsync(data);
+      };
+
+      return (
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          {/* Form fields */}
+          <Button type="submit" disabled={isCreating}>
+            {isCreating ? "Creating..." : "Create Project"}
+          </Button>
+        </form>
+      );
+    }
+    ```
+  </Tab>
+  
+  <Tab title="Bookmark">
+    ```tsx
+    import { useProjectBookmark } from "@/features/projects/hooks/use-projects.hook";
+    import { HiBookmark } from "react-icons/hi2";
+
+    export default function BookmarkButton({ project }: Props) {
+      const { toggleBookmark, isBookmarked, isBookmarking } = 
+        useProjectBookmark({
+          projectId: project.id,
+          initialIsBookmarked: project.isBookmarked,
+        });
+
+      return (
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleBookmark}
+          disabled={isBookmarking}
+        >
+          <HiBookmark className={isBookmarked ? "fill-current" : ""} />
+        </Button>
+      );
+    }
+    ```
+  </Tab>
+</Tabs>
+
+### Project Stepper Store
+
+The project creation flow uses Zustand for multi-step form state:
+
+```tsx title="src/features/projects/stores/project-stepper.store.ts"
+import { create } from "zustand";
+
+interface ProjectStepperStore {
+  step: number;
+  formData: Partial<ProjectSchema>;
+  setStep: (step: number) => void;
+  updateFormData: (data: Partial<ProjectSchema>) => void;
+  resetStore: () => void;
+}
+
+export const useProjectStepperStore = create<ProjectStepperStore>((set) => ({
+  step: 0,
+  formData: {},
+  setStep: (step) => set({ step }),
+  updateFormData: (data) => 
+    set((state) => ({ formData: { ...state.formData, ...data } })),
+  resetStore: () => set({ step: 0, formData: {} }),
+}));
+```
+
+## Shared Hooks
+
+Common hooks used across multiple features:
+
+```
+src/shared/hooks/
+├── use-toast-mutation.ts          # TanStack Query + Toast
+├── use-tab-navigation.hook.ts     # Tab URL state
+├── use-pagination.hook.ts         # Pagination state
+├── use-tech-stack.hook.ts         # Tech stack data
+├── use-category.hook.ts           # Category data
+└── use-cache-busting-image.hook.ts # Image cache handling
+```
+
+### useToastMutation
+
+Wrapper for TanStack Query mutations with automatic toast notifications:
+
+```tsx title="src/shared/hooks/use-toast-mutation.ts"
+import { useMutation } from "@tanstack/react-query";
+import { toast } from "sonner";
+
+export function useToastMutation<TData, TError, TVariables>({
+  mutationFn,
+  loadingMessage,
+  successMessage,
+  errorMessage,
+  options,
+}: UseToastMutationOptions) {
+  return useMutation<TData, TError, TVariables>({
+    mutationFn,
+    onMutate: () => {
+      if (loadingMessage) {
+        toast.loading(loadingMessage);
+      }
+    },
+    onSuccess: (data, variables, context) => {
+      toast.dismiss();
+      if (successMessage) {
+        toast.success(successMessage);
+      }
+      options?.onSuccess?.(data, variables, context);
+    },
+    onError: (error, variables, context) => {
+      toast.dismiss();
+      toast.error(errorMessage || "An error occurred");
+      options?.onError?.(error, variables, context);
+    },
+    ...options,
+  });
+}
+```
+
+## Service Layer
+
+Each feature has a service layer that handles API communication:
+
+```tsx title="src/features/projects/services/project.service.ts"
+import { API_URL } from "@/config/config";
+
+export async function getProjects(params: ProjectQueryParams) {
+  const searchParams = new URLSearchParams();
+  
+  if (params.page) searchParams.set("page", params.page.toString());
+  if (params.per_page) searchParams.set("per_page", params.per_page.toString());
+  if (params.techStack) searchParams.set("techStack", params.techStack.join(","));
+  
+  const response = await fetch(`${API_URL}/projects?${searchParams}`, {
+    credentials: "include",
+  });
+  
+  if (!response.ok) throw new Error("Failed to fetch projects");
+  return response.json();
+}
+
+export async function createProject(data: ProjectSchema) {
+  const response = await fetch(`${API_URL}/projects`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+  
+  if (!response.ok) throw new Error("Failed to create project");
+  return response.json();
+}
+```
+
+## Validation Layer
+
+All forms use Zod schemas for validation:
+
+```tsx title="src/features/projects/validations/project.schema.ts"
+import { z } from "zod";
+
+export const projectSchema = z.object({
+  title: z.string().min(1, "Title is required").max(100),
+  description: z.string().min(10, "Description must be at least 10 characters"),
+  repoUrl: z.string().url("Must be a valid URL"),
+  techStacks: z.array(z.string()).min(1, "Select at least one technology"),
+  categories: z.array(z.string()).min(1, "Select at least one category"),
+  lookingForContributors: z.boolean().default(false),
+});
+
+export type ProjectSchema = z.infer<typeof projectSchema>;
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Routing" icon="route" href="/development/frontend/routing">
+    Learn about the App Router structure
+  </Card>
+  <Card title="Components" icon="layer-group" href="/development/frontend/components">
+    Explore the component architecture
+  </Card>
+</CardGroup>
